@@ -121,9 +121,7 @@ MANAGERS = []
 # Email configuration for the contact form.
 # For development, messages print to the console.
 # For production, set env vars to use SMTP (e.g. Gmail, SendGrid, etc.)
-EMAIL_BACKEND = os.environ.get(
-    'DJANGO_EMAIL_BACKEND', 'django.core.mail.backends.console.EmailBackend'
-)
+EMAIL_BACKEND = os.environ.get('DJANGO_EMAIL_BACKEND') or 'django.core.mail.backends.console.EmailBackend'
 
 EMAIL_HOST = os.environ.get('EMAIL_HOST', 'smtp.gmail.com')
 EMAIL_PORT = 587
