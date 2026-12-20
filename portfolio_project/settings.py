@@ -29,7 +29,7 @@ ALLOWED_HOSTS = [
     "127.0.0.1",
     "localhost",
     "erpportfolio.vercel.app",
-    "*.vercel.app",
+    ".vercel.app",
 ]
 
 # Application definition

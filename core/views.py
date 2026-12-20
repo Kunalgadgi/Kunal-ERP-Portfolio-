@@ -13,16 +13,34 @@ from .case_studies_data import CASE_STUDIES, CASE_STUDIES_BY_SLUG
 
 
 def get_profile():
-    return Profile.objects.first()
+    try:
+        return Profile.objects.first()
+    except Exception:
+        return None
 
 
 def home(request):
     profile = get_profile()
-    skill_categories = SkillCategory.objects.prefetch_related('skills').all()
-    featured_projects = Project.objects.filter(is_featured=True)[:6]
-    certifications = Certification.objects.all()[:6]
-    testimonials = Testimonial.objects.all()
-    experiences = WorkExperience.objects.all()
+    try:
+        skill_categories = list(SkillCategory.objects.prefetch_related('skills').all())
+    except Exception:
+        skill_categories = []
+    try:
+        featured_projects = list(Project.objects.filter(is_featured=True)[:6])
+    except Exception:
+        featured_projects = []
+    try:
+        certifications = list(Certification.objects.all()[:6])
+    except Exception:
+        certifications = []
+    try:
+        testimonials = list(Testimonial.objects.all())
+    except Exception:
+        testimonials = []
+    try:
+        experiences = list(WorkExperience.objects.all())
+    except Exception:
+        experiences = []
 
     context = {
         'profile': profile,
@@ -38,9 +56,18 @@ def home(request):
 
 def about(request):
     profile = get_profile()
-    experiences = WorkExperience.objects.all()
-    certifications = Certification.objects.all()
-    skill_categories = SkillCategory.objects.prefetch_related('skills').all()
+    try:
+        experiences = list(WorkExperience.objects.all())
+    except Exception:
+        experiences = []
+    try:
+        certifications = list(Certification.objects.all())
+    except Exception:
+        certifications = []
+    try:
+        skill_categories = list(SkillCategory.objects.prefetch_related('skills').all())
+    except Exception:
+        skill_categories = []
     context = {
         'profile': profile,
         'experiences': experiences,
