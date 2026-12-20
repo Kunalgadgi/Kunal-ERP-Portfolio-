@@ -29,7 +29,14 @@ ALLOWED_HOSTS = [
     "127.0.0.1",
     "localhost",
     "kunalgadgi.vercel.app",
+    "erpportfolio.vercel.app",
     ".vercel.app",
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    "https://kunalgadgi.vercel.app",
+    "https://erpportfolio.vercel.app",
+    "https://*.vercel.app",
 ]
 
 # Application definition
