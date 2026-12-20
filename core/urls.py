@@ -1,7 +1,9 @@
 from django.urls import path
+from django.http import HttpResponse
 from . import views
 
 urlpatterns = [
+    path('favicon.ico', lambda request: HttpResponse(status=204)),
     path('', views.home, name='home'),
     path('about/', views.about, name='about'),
     path('portfolio/', views.portfolio, name='portfolio'),
