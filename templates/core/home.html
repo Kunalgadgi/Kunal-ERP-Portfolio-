@@ -1,379 +1,353 @@
 {% extends "base.html" %}
 {% load static %}
 {% block content %}
-<style>
-    .feature-mini-card {
-        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        position: relative;
-        overflow: hidden;
-    }
-    .feature-mini-card::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: -100%;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(139, 111, 240, 0.1), transparent);
-        transition: left 0.5s;
-    }
-    .feature-mini-card:hover::before {
-        left: 100%;
-    }
-    .feature-mini-card:hover {
-        transform: translateY(-10px) scale(1.05);
-        box-shadow: 0 20px 40px rgba(139, 111, 240, 0.3);
-    }
-    .custom-card {
-        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-    .custom-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 20px 40px rgba(139, 111, 240, 0.3);
-    }
-    .partner-icon, .faq-icon {
-        animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-        0%, 100% { box-shadow: 0 0 0 0 rgba(139, 111, 240, 0.4); }
-        50% { box-shadow: 0 0 0 10px rgba(139, 111, 240, 0); }
-    }
-    .cursor-glow {
-        position: fixed;
-        width: 400px;
-        height: 400px;
-        background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
-        border-radius: 50%;
-        pointer-events: none;
-        transform: translate(-50%, -50%);
-        z-index: 0;
-        transition: opacity 0.3s ease;
-    }
-</style>
-<!-- HERO -->
-<section class="hero-section position-relative overflow-hidden" id="home">
-    <div class="cursor-glow" id="cursorGlow"></div>
+<!-- ASYMMETRIC EDITORIAL HERO -->
+<section class="sig-hero" id="home">
+    <div class="sig-hero-grid"></div>
     <div class="container position-relative z-10">
-        <span class="badge-pill mb-4 d-inline-block">
-            <span class="dot"></span>Open for Freelance Projects
-        </span>
-        <h1 class="mb-4">
-            {% if profile %}{{ profile.full_name }}{% else %}Kunal Gadgi{% endif %} &ndash;<br>
-            <span class="gradient-text">{% if profile %}{{ profile.title }}{% else %}Full Stack Developer & AI Specialist{% endif %}</span>
-        </h1>
-        <p class="lead-text">
-            {% if profile %}{{ profile.tagline }}{% else %}Freelance Developer specializing in Python and Django. Building custom solutions for businesses worldwide.{% endif %}
-        </p>
-        <div class="d-flex flex-wrap gap-3 justify-content-center mb-4">
-            <a href="{% url 'contact' %}" class="btn-white-pill">Hire Me</a>
-            <a href="{% url 'project_list' %}" class="btn-dark-pill">View My Work</a>
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <div class="ai-badge mb-4">
+                    <span class="dot"></span>
+                    Available for Freelance &bull; Full Stack Developer &bull; 2+ Years Experience
+                </div>
+                <h1 class="sig-headline mb-4">
+                    I Build Digital Experiences That Solve <span class="sig-accent">Real Problems.</span>
+                </h1>
+                <p class="fs-5 text-secondary mb-3" style="max-width: 600px;">
+                    {% if profile %}{{ profile.full_name }}{% else %}Kunal Gadgi{% endif %} &mdash; independent
+                    developer crafting reliable web applications, custom ERP systems, e-commerce platforms, and
+                    AI-powered business tools.
+                </p>
+                <div class="mb-4 small text-secondary">
+                    <span class="me-2">Specializing in</span>
+                    <span class="sig-rotating-role" id="rotatingRole">Python &amp; Django Backend</span>
+                </div>
+                <div class="d-flex flex-wrap gap-3 mb-4">
+                    <a href="https://wa.me/917226805665?text=Hi%20Kunal,%20I%20would%20like%20to%20hire%20you%20for%20a%20project." target="_blank" rel="noopener noreferrer" class="sig-btn-primary btn-magnetic">
+                        <i class="bi bi-whatsapp"></i> Hire Me
+                    </a>
+                    <a href="{% url 'case_studies' %}" class="sig-btn-secondary btn-magnetic">
+                        <i class="bi bi-grid"></i> Explore Projects
+                    </a>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <span class="ai-tech-pill">Python</span>
+                    <span class="ai-tech-pill">Django</span>
+                    <span class="ai-tech-pill">ERPNext</span>
+                    <span class="ai-tech-pill">Frappe</span>
+                    <span class="ai-tech-pill">JavaScript</span>
+                    <span class="ai-tech-pill">React</span>
+                    <span class="ai-tech-pill">APIs</span>
+                    <span class="ai-tech-pill">AI Integration</span>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="sig-portrait-card">
+                    <div class="sig-portrait-inner">
+                        <img src="{% if profile and profile.profile_photo %}{{ profile.profile_photo.url }}{% else %}{% static 'images/profilephoto.jpg' %}{% endif %}"
+                            alt="{% if profile %}{{ profile.full_name }}{% else %}Kunal Gadgi{% endif %}">
+                        <div class="sig-portrait-caption d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="fw-semibold small">{% if profile %}{{ profile.full_name }}{% else %}Kunal
+                                    Gadgi{% endif %}</div>
+                                <div class="text-white-50" style="font-size: 0.72rem;">Full Stack &amp; ERPNext
+                                    Developer</div>
+                            </div>
+                            <span class="ai-tech-pill mb-0" style="font-size: 0.7rem;">2+ Yrs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <p class="text-secondary small">Python • Django • AI/ML • Shopify • PHP • HTML/CSS/JS</p>
-
-        {% if profile.profile_photo %}
-        <div class="hero-photo-frame mt-5">
-            <img src="{{ profile.profile_photo.url }}" alt="{{ profile.full_name }}">
-        </div>
-        {% endif %}
     </div>
 </section>
 
-<!-- STATS -->
+<!-- STATS (rendered only when real DB profile exists) -->
 {% if profile %}
 <section class="stats-section">
     <div class="container">
         <div class="row text-center g-4">
-            <div class="col-6 col-md-3 stat-item">
+            <div class="col-6 col-md-3 stat-item reveal">
                 <h3>{{ profile.years_experience }}+</h3>
-                <p class="mb-0 text-white-50">Years Experience</p>
+                <p class="mb-0 text-secondary">Years Experience</p>
             </div>
-            <div class="col-6 col-md-3 stat-item">
+            <div class="col-6 col-md-3 stat-item reveal">
                 <h3>{{ profile.projects_completed }}+</h3>
-                <p class="mb-0 text-white-50">Projects Completed</p>
+                <p class="mb-0 text-secondary">Projects Completed</p>
             </div>
-            <div class="col-6 col-md-3 stat-item">
+            <div class="col-6 col-md-3 stat-item reveal">
                 <h3>{{ profile.clients_served }}+</h3>
-                <p class="mb-0 text-white-50">Clients Served</p>
+                <p class="mb-0 text-secondary">Clients Served</p>
             </div>
-            <div class="col-6 col-md-3 stat-item">
+            <div class="col-6 col-md-3 stat-item reveal">
                 <h3>{{ profile.modules_implemented }}+</h3>
-                <p class="mb-0 text-white-50">Modules Implemented</p>
+                <p class="mb-0 text-secondary">Modules Implemented</p>
             </div>
         </div>
     </div>
 </section>
 {% endif %}
 
-<!-- ABOUT SNAPSHOT -->
-<section class="section-padding bg-light-custom">
+<!-- ABOUT & FREELANCE BENTO GRID -->
+<section class="section-padding" id="about">
     <div class="container">
-        <div class="row align-items-center g-5">
-            <div class="col-lg-6">
-                <span class="section-label">Who I Am</span>
-                <h2 class="section-title mb-4">About Me</h2>
-                <p class="text-secondary">{% if profile %}{{ profile.about|truncatewords:60 }}{% else %}Freelance Full Stack Developer with expertise in Python, Django, AI/ML, Shopify, and modern web technologies. I build custom solutions for businesses worldwide, from e-commerce stores to AI-powered applications.{% endif %}</p>
-                <a href="{% url 'about' %}" class="btn btn-outline-custom mt-2">
-                    Read Full Bio <i class="bi bi-arrow-right ms-1"></i>
-                </a>
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5 reveal">
+            <div>
+                <span class="section-label">About &amp; Services</span>
+                <h2 class="section-title mt-1 mb-0">Engineering Systems Built for Growth</h2>
             </div>
-            <div class="col-lg-6">
-                <div class="row g-3">
-                    <div class="col-6">
-                        <div class="feature-mini-card">
-                            <i class="bi bi-code-slash fs-2 text-success-emphasis" style="color:#8b6ff0;"></i>
-                            <h6 class="fw-bold mt-3">Web Development</h6>
-                            <p class="small text-secondary mb-0">Custom websites and web applications using Django, Flask, and modern frameworks.</p>
-                        </div>
+            <a href="{% url 'about' %}" class="sig-btn-secondary py-2 px-3 small">
+                Full Bio <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="row g-3">
+            <!-- Wide About Bento -->
+            <div class="col-lg-6 reveal">
+                <div class="bento-card d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="bento-icon mb-3"><i class="bi bi-person-badge"></i></div>
+                        <h4 class="fw-bold mb-3">Full Stack Developer &amp; Independent Partner</h4>
+                        <p class="text-secondary mb-0">
+                            {% if profile %}{{ profile.about|truncatewords:55 }}{% else %}With 2+ years of professional experience, I help businesses turn operational bottlenecks into clean, scalable software using Python, Django, ERPNext, Frappe, JavaScript, React, APIs, and AI integration.{% endif %}
+                        </p>
                     </div>
-                    <div class="col-6">
-                        <div class="feature-mini-card">
-                            <i class="bi bi-shop fs-2" style="color:#8b6ff0;"></i>
-                            <h6 class="fw-bold mt-3">Shopify</h6>
-                            <p class="small text-secondary mb-0">E-commerce stores, theme customization, and app development on Shopify.</p>
-                        </div>
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+                        <span class="ai-tech-pill">Clean Architecture</span>
+                        <span class="ai-tech-pill">Production Ready</span>
+                        <span class="ai-tech-pill">Remote Worldwide</span>
                     </div>
-                    <div class="col-6">
-                        <div class="feature-mini-card">
-                            <i class="bi bi-cpu fs-2" style="color:#8b6ff0;"></i>
-                            <h6 class="fw-bold mt-3">AI & Machine Learning</h6>
-                            <p class="small text-secondary mb-0">Intelligent solutions using Python, TensorFlow, and modern ML frameworks.</p>
-                        </div>
-                    </div>
-                    <div class="col-6">
-                        <div class="feature-mini-card">
-                            <i class="bi bi-database fs-2" style="color:#8b6ff0;"></i>
-                            <h6 class="fw-bold mt-3">Backend Development</h6>
-                            <p class="small text-secondary mb-0">Robust APIs, database design, and server-side logic with Python and PHP.</p>
-                        </div>
-                    </div>
+                </div>
+            </div>
+
+            <!-- ERPNext & Frappe -->
+            <div class="col-md-6 col-lg-3 reveal">
+                <div class="bento-card" data-detail-trigger data-detail-badge="Service"
+                    data-detail-title="ERPNext &amp; Frappe Solutions"
+                    data-detail-desc="End-to-end ERPNext implementation, functional consulting, custom DocTypes, server/client scripts, and automated workflows built around your real business processes."
+                    data-detail-features="Manufacturing, Stock &amp; Buying setup|GST-ready Accounting &amp; Sales|Custom DocTypes &amp; Print Formats|Role-based permissions &amp; reports"
+                    data-detail-tech="ERPNext, Frappe, Python, MariaDB, JavaScript">
+                    <div class="bento-icon mb-3"><i class="bi bi-diagram-3"></i></div>
+                    <h5 class="fw-bold mb-2">ERPNext &amp; Frappe Solutions</h5>
+                    <p class="text-secondary small mb-0">Custom DocTypes, manufacturing, inventory, accounting, and
+                        end-to-end ERP implementations.</p>
+                </div>
+            </div>
+
+            <!-- AI-Powered Apps -->
+            <div class="col-md-6 col-lg-3 reveal">
+                <div class="bento-card" data-detail-trigger data-detail-badge="Service"
+                    data-detail-title="AI-Powered Applications"
+                    data-detail-desc="Practical AI integration for web apps and business software — automating repetitive work, surfacing insights, and connecting LLM/ML APIs cleanly."
+                    data-detail-features="AI API &amp; chatbot integration|Automated document &amp; data workflows|Python-based ML experimentation|Smart search &amp; reporting helpers"
+                    data-detail-tech="Python, Django, REST APIs, AI/ML Integration">
+                    <div class="bento-icon mb-3"><i class="bi bi-cpu"></i></div>
+                    <h5 class="fw-bold mb-2">AI-Powered Applications</h5>
+                    <p class="text-secondary small mb-0">Practical AI integration, workflow automation, and intelligent
+                        business assistants.</p>
+                </div>
+            </div>
+
+            <!-- Secondary Freelance Services Row -->
+            <div class="col-sm-6 col-lg-3 reveal">
+                <div class="bento-card" data-detail-trigger data-detail-badge="Service"
+                    data-detail-title="Website Development"
+                    data-detail-desc="Modern, responsive, SEO-ready business and portfolio websites engineered for speed, clarity, and mobile usability."
+                    data-detail-features="Responsive mobile-first design|Clean SEO metadata &amp; structure|Fast asset loading|Contact &amp; lead capture setup"
+                    data-detail-tech="HTML5, CSS3, JavaScript, Bootstrap, Django">
+                    <div class="bento-icon mb-3"><i class="bi bi-globe"></i></div>
+                    <h6 class="fw-bold mb-2">Website Development</h6>
+                    <p class="text-secondary small mb-0">Fast, SEO-friendly business websites tailored to your brand.
+                    </p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3 reveal">
+                <div class="bento-card" data-detail-trigger data-detail-badge="Service"
+                    data-detail-title="Custom Web Applications"
+                    data-detail-desc="Full-stack web applications and internal business portals built with clean backend architecture and responsive UIs."
+                    data-detail-features="Authentication &amp; role management|RESTful API architecture|Relational database design|Admin dashboards &amp; reporting"
+                    data-detail-tech="Python, Django, React, JavaScript, SQL">
+                    <div class="bento-icon mb-3"><i class="bi bi-window-stack"></i></div>
+                    <h6 class="fw-bold mb-2">Custom Web Applications</h6>
+                    <p class="text-secondary small mb-0">Full-stack apps built with Django, React, and modern databases.
+                    </p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3 reveal">
+                <div class="bento-card" data-detail-trigger data-detail-badge="Service"
+                    data-detail-title="E-commerce Development"
+                    data-detail-desc="Scalable online storefronts and Shopify solutions with seamless product catalogs, payment gateways, and order tracking."
+                    data-detail-features="Custom themes &amp; storefront UI|Payment &amp; shipping integration|Inventory &amp; order management|Conversion-focused checkout"
+                    data-detail-tech="Shopify, Django, JavaScript, APIs">
+                    <div class="bento-icon mb-3"><i class="bi bi-shop"></i></div>
+                    <h6 class="fw-bold mb-2">E-commerce Development</h6>
+                    <p class="text-secondary small mb-0">Online storefronts with payments, inventory sync, and order
+                        tracking.</p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3 reveal">
+                <div class="bento-card" data-detail-trigger data-detail-badge="Service"
+                    data-detail-title="API &amp; Business Automation"
+                    data-detail-desc="Connect your existing tools, eliminate manual data entry, and automate recurring business workflows reliably."
+                    data-detail-features="Third-party REST API integration|Scheduled background jobs|ERP-to-web synchronization|Automated notifications &amp; reports"
+                    data-detail-tech="Python, REST APIs, Frappe, Django">
+                    <div class="bento-icon mb-3"><i class="bi bi-plug"></i></div>
+                    <h6 class="fw-bold mb-2">API &amp; Business Automation</h6>
+                    <p class="text-secondary small mb-0">Third-party integrations, REST APIs, and automated workflows.
+                    </p>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- SKILLS -->
+<!-- TECHNICAL EXPERTISE -->
 <section class="section-padding bg-light-custom" id="skills">
     <div class="container">
-        <div class="text-center mb-5">
-            <span class="section-label">What I Work With</span>
-            <h2 class="section-title">My Tech Stack</h2>
+        <div class="mb-5 reveal">
+            <span class="section-label">Technical Expertise</span>
+            <h2 class="section-title mt-1 mb-0">Tools &amp; Technologies</h2>
         </div>
-        <div class="text-center mt-5">
-            <a href="{% url 'project_list' %}" class="btn btn-primary-custom">View All Projects <i class="bi bi-arrow-right ms-1"></i></a>
-        </div>
-        <div class="row g-4">
+        {% if skill_categories %}
+        <div class="row g-3">
             {% for category in skill_categories %}
-            <div class="col-md-6">
-                <div class="custom-card p-4 bg-white">
+            <div class="col-md-6 reveal">
+                <div class="bento-card">
                     <h5 class="skill-category-title"><i class="bi bi-collection me-2"></i>{{ category.name }}</h5>
                     {% for skill in category.skills.all %}
                     <div class="skill-item">
                         <div class="skill-name">
-                            <span><i class="bi {{ skill.icon_class|default:'bi-check-circle' }} me-2"></i>{{ skill.name }}</span>
+                            <span><i class="bi {{ skill.icon_class|default:'bi-check-circle' }} me-2"></i>{{ skill.name
+                                }}</span>
                             <span>{{ skill.proficiency }}%</span>
                         </div>
                         <div class="progress">
-                            <div class="progress-bar" role="progressbar" data-width="{{ skill.proficiency }}" style="width: 0%;"></div>
+                            <div class="progress-bar" role="progressbar" data-width="{{ skill.proficiency }}"
+                                style="width: 0%;"></div>
                         </div>
                     </div>
                     {% endfor %}
                 </div>
             </div>
-            {% empty %}
             {% endfor %}
         </div>
+        {% else %}
+        <div class="row g-3">
+            <div class="col-md-4 reveal">
+                <div class="bento-card">
+                    <div class="bento-icon mb-3"><i class="bi bi-server"></i></div>
+                    <h5 class="fw-bold mb-3">Backend &amp; ERP</h5>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="ai-tech-pill lg">Python</span>
+                        <span class="ai-tech-pill lg">Django</span>
+                        <span class="ai-tech-pill lg">ERPNext</span>
+                        <span class="ai-tech-pill lg">Frappe</span>
+                        <span class="ai-tech-pill lg">REST APIs</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 reveal">
+                <div class="bento-card">
+                    <div class="bento-icon mb-3"><i class="bi bi-code-square"></i></div>
+                    <h5 class="fw-bold mb-3">Frontend</h5>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="ai-tech-pill lg">JavaScript</span>
+                        <span class="ai-tech-pill lg">React</span>
+                        <span class="ai-tech-pill lg">HTML5</span>
+                        <span class="ai-tech-pill lg">CSS3</span>
+                        <span class="ai-tech-pill lg">Bootstrap 5</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 reveal">
+                <div class="bento-card">
+                    <div class="bento-icon mb-3"><i class="bi bi-stars"></i></div>
+                    <h5 class="fw-bold mb-3">AI, Data &amp; Tools</h5>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="ai-tech-pill lg">AI Integration</span>
+                        <span class="ai-tech-pill lg">MariaDB / SQL</span>
+                        <span class="ai-tech-pill lg">Automation</span>
+                        <span class="ai-tech-pill lg">Git</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
     </div>
 </section>
 
-<!-- WHY HIRE ME -->
-<section class="section-padding bg-light-custom">
+<!-- HOW I WORK (PROCESS) -->
+<section class="section-padding bg-light-custom" id="process">
     <div class="container">
-        <div class="text-center mb-5">
-            <h2 class="section-title">Why <span class="premium-gradient-text">Hire Me?</span></h2>
-            <p class="text-secondary">I bring a unique blend of technical expertise in <strong>Web Development, AI, and E-commerce</strong> to deliver custom solutions that drive business growth.</p>
+        <div class="mb-5 reveal">
+            <span class="section-label">Development Process</span>
+            <h2 class="section-title mt-1 mb-0">How I Work</h2>
         </div>
-        <div class="row g-4 justify-content-center">
-            <div class="col-md-6">
-                <div class="custom-card p-4 bg-white">
-                    <div class="d-flex gap-4">
-                        <div class="partner-icon flex-shrink-0 orange">
-                            <i class="bi bi-lightning"></i>
-                        </div>
-                        <div>
-                            <h5 class="fw-bold mb-3">Rapid Development</h5>
-                            <p class="text-secondary small mb-0">Leveraging the low-code capabilities of <strong>Frappe Framework</strong> to deliver complex enterprise applications 5x faster than traditional methods.</p>
-                        </div>
-                    </div>
+        <div class="row g-3 row-cols-1 row-cols-sm-2 row-cols-lg-5">
+            <div class="col reveal">
+                <div class="process-step">
+                    <span class="process-num">01</span>
+                    <h6 class="fw-bold mb-2">Discovery</h6>
+                    <p class="text-secondary small mb-0">Understand goals, workflows, pain points, and technical
+                        requirements.</p>
                 </div>
             </div>
-            <div class="col-md-6">
-                <div class="custom-card p-4 bg-white">
-                    <div class="d-flex gap-4">
-                        <div class="partner-icon flex-shrink-0 green">
-                            <i class="bi bi-shield-check"></i>
-                        </div>
-                        <div>
-                            <h5 class="fw-bold mb-3">Enterprise Security</h5>
-                            <p class="text-secondary small mb-0">Implementing role-based access control, secure API endpoints, and regular audits to keep your <strong>ERPNext</strong> data safe.</p>
-                        </div>
-                    </div>
+            <div class="col reveal">
+                <div class="process-step">
+                    <span class="process-num">02</span>
+                    <h6 class="fw-bold mb-2">Planning</h6>
+                    <p class="text-secondary small mb-0">Define architecture, data models, milestones, and deliverables.
+                    </p>
                 </div>
             </div>
-            <div class="col-md-6">
-                <div class="custom-card p-4 bg-white">
-                    <div class="d-flex gap-4">
-                        <div class="partner-icon flex-shrink-0 purple">
-                            <i class="bi bi-phone"></i>
-                        </div>
-                        <div>
-                            <h5 class="fw-bold mb-3">Native Performance</h5>
-                            <p class="text-secondary small mb-0">Creating applications that feel fluid and responsive, providing a top-tier user experience on all platforms.</p>
-                        </div>
-                    </div>
+            <div class="col reveal">
+                <div class="process-step">
+                    <span class="process-num">03</span>
+                    <h6 class="fw-bold mb-2">Development</h6>
+                    <p class="text-secondary small mb-0">Build clean, maintainable backend, frontend, ERP, and API
+                        layers.</p>
                 </div>
             </div>
-            <div class="col-md-6">
-                <div class="custom-card p-4 bg-white">
-                    <div class="d-flex gap-4">
-                        <div class="partner-icon flex-shrink-0 blue">
-                            <i class="bi bi-people"></i>
-                        </div>
-                        <div>
-                            <h5 class="fw-bold mb-3">Local & Global Support</h5>
-                            <p class="text-secondary small mb-0">Based in <strong>Ahmedabad</strong>, offering on-site support for Gujarat clients and seamless remote collaboration for international projects.</p>
-                        </div>
-                    </div>
+            <div class="col reveal">
+                <div class="process-step">
+                    <span class="process-num">04</span>
+                    <h6 class="fw-bold mb-2">Testing</h6>
+                    <p class="text-secondary small mb-0">Verify edge cases, performance, security, and mobile
+                        responsiveness.</p>
+                </div>
+            </div>
+            <div class="col reveal">
+                <div class="process-step">
+                    <span class="process-num">05</span>
+                    <h6 class="fw-bold mb-2">Deployment</h6>
+                    <p class="text-secondary small mb-0">Launch smoothly with documentation, handover, and ongoing
+                        support.</p>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- FAQ -->
-<section class="section-padding bg-light-custom">
-    <div class="container">
-        <div class="text-center mb-5">
-            <span class="section-label">Common Queries</span>
-            <h2 class="section-title">Frequently Asked Questions</h2>
-            <p class="text-secondary">Common queries about my freelance services.</p>
-        </div>
-        <div class="row g-4 justify-content-center">
-            <div class="col-md-6">
-                <div class="custom-card p-4 bg-white">
-                    <div class="d-flex gap-4">
-                        <div class="faq-icon flex-shrink-0">
-                            <i class="bi bi-question-circle"></i>
-                        </div>
-                        <div>
-                            <h5 class="fw-bold mb-3">Do you provide freelance development services?</h5>
-                            <p class="text-secondary small mb-0">Yes, I offer dedicated <strong>freelance development services</strong> for businesses worldwide. I work with Python, Django, Shopify, PHP, and modern web technologies to build custom solutions.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="custom-card p-4 bg-white">
-                    <div class="d-flex gap-4">
-                        <div class="faq-icon flex-shrink-0">
-                            <i class="bi bi-code-slash"></i>
-                        </div>
-                        <div>
-                            <h5 class="fw-bold mb-3">Can you build custom web applications?</h5>
-                            <p class="text-secondary small mb-0">Absolutely. I specialize in developing <strong>Custom Web Applications</strong> using Django, Flask, React, and modern frameworks. From e-commerce platforms to SaaS applications, I build tailored solutions for your business needs.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="custom-card p-4 bg-white">
-                    <div class="d-flex gap-4">
-                        <div class="faq-icon flex-shrink-0">
-                            <i class="bi bi-database"></i>
-                        </div>
-                        <div>
-                            <h5 class="fw-bold mb-3">Do you work with Shopify?</h5>
-                            <p class="text-secondary small mb-0">Yes, I provide comprehensive <strong>Shopify development services</strong> including store setup, theme customization, app development, and integration with third-party services. I help businesses launch and scale their e-commerce presence.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="custom-card p-4 bg-white">
-                    <div class="d-flex gap-4">
-                        <div class="faq-icon flex-shrink-0">
-                            <i class="bi bi-clock"></i>
-                        </div>
-                        <div>
-                            <h5 class="fw-bold mb-3">Do you offer post-deployment support?</h5>
-                            <p class="text-secondary small mb-0">Yes, I offer flexible <strong>Annual Maintenance Contracts (AMC)</strong> and on-demand support packages. This includes server monitoring, <strong>security updates</strong>, bug fixes, and minor feature enhancements to keep your business running without interruption.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- FEATURED PROJECTS -->
-<section class="section-padding">
-    <div class="container">
-        <div class="text-center mb-5">
-            <span class="section-label">Case Studies</span>
-            <h2 class="section-title">Featured Projects</h2>
-        </div>
-        <div class="row g-4">
-            {% for project in featured_projects %}
-            <div class="col-md-6 col-lg-4">
-                <div class="custom-card bg-white">
-                    <div class="project-img-wrapper">
-                        {% if project.cover_image %}
-                        <img src="{{ project.cover_image.url }}" alt="{{ project.title }}">
-                        {% else %}
-                        <div class="d-flex align-items-center justify-content-center h-100">
-                            <i class="bi bi-kanban" style="font-size: 3rem; color: #8b6ff0;"></i>
-                        </div>
-                        {% endif %}
-                    </div>
-                    <div class="p-4">
-                        <span class="text-uppercase small fw-bold" style="color:#8b6ff0;">{{ project.get_project_type_display }}</span>
-                        <h5 class="fw-bold mt-2 mb-2">{{ project.title }}</h5>
-                        <p class="text-secondary small">{{ project.summary|truncatewords:16 }}</p>
-                        <div class="mb-3">
-                            {% for module in project.modules_list|slice:":3" %}
-                            <span class="module-badge">{{ module }}</span>
-                            {% endfor %}
-                        </div>
-                    </div>
-                </div>
-            </div>
-            {% empty %}
-            <p class="text-center text-secondary">ERPNext & Frappe projects controlled via MySQL/MariaDB. Other websites managed via Django Admin.</p>
-            {% endfor %}
-        </div>
-        <div class="text-center mt-5">
-            <a href="{% url 'case_studies' %}" class="btn btn-primary-custom">View All Projects <i class="bi bi-arrow-right ms-1"></i></a>
-        </div>
-    </div>
-</section>
-
-<!-- EXPERIENCE TIMELINE -->
+<!-- EXPERIENCE (real DB records only) -->
 {% if experiences %}
-<section class="section-padding bg-light-custom">
+<section class="section-padding" id="experience">
     <div class="container">
-        <div class="text-center mb-5">
+        <div class="mb-5 reveal">
             <span class="section-label">Career Path</span>
-            <h2 class="section-title">Professional Experience</h2>
+            <h2 class="section-title mt-1 mb-0">Experience</h2>
         </div>
         <div class="row justify-content-center">
-            <div class="col-lg-9">
+            <div class="col-lg-10 reveal">
                 <div class="timeline">
                     {% for exp in experiences %}
                     <div class="timeline-item">
                         <h5 class="fw-bold mb-1">{{ exp.role }}</h5>
-                        <p class="mb-1 fw-semibold exp-company">{{ exp.company }}{% if exp.location %} &bull; {{ exp.location }}{% endif %}</p>
+                        <p class="mb-1 fw-semibold exp-company">{{ exp.company }}{% if exp.location %} &bull; {{
+                            exp.location }}{% endif %}</p>
                         <p class="small text-secondary mb-2">
-                            {{ exp.start_date|date:"M Y" }} - {% if exp.is_current %}Present{% elif exp.end_date %}{{ exp.end_date|date:"M Y" }}{% endif %}
+                            {{ exp.start_date|date:"M Y" }} &ndash; {% if exp.is_current %}Present{% elif exp.end_date
+                            %}{{ exp.end_date|date:"M Y" }}{% endif %}
                         </p>
                         <p class="text-secondary mb-0">{{ exp.description }}</p>
                     </div>
@@ -385,21 +359,22 @@
 </section>
 {% endif %}
 
-<!-- TESTIMONIALS -->
+<!-- TESTIMONIALS (real DB records only) -->
 {% if testimonials %}
-<section class="section-padding">
+<section class="section-padding bg-light-custom">
     <div class="container">
-        <div class="text-center mb-5">
+        <div class="mb-5 reveal">
             <span class="section-label">Client Feedback</span>
-            <h2 class="section-title">Testimonials</h2>
+            <h2 class="section-title mt-1 mb-0">Testimonials</h2>
         </div>
-        <div class="row g-4">
+        <div class="row g-3">
             {% for t in testimonials %}
-            <div class="col-md-6 col-lg-4">
-                <div class="testimonial-card h-100">
+            <div class="col-md-6 col-lg-4 reveal">
+                <div class="bento-card">
                     <div class="mb-3">
                         {% for i in "12345" %}
-                        <i class="bi {% if forloop.counter <= t.rating %}bi-star-fill{% else %}bi-star{% endif %}" style="color:#8b6ff0;"></i>
+                        <i
+                            class="bi {% if forloop.counter <= t.rating %}bi-star-fill{% else %}bi-star{% endif %} sig-accent"></i>
                         {% endfor %}
                     </div>
                     <p class="text-secondary fst-italic">"{{ t.message }}"</p>
@@ -407,13 +382,14 @@
                         {% if t.photo %}
                         <img src="{{ t.photo.url }}" class="testimonial-photo me-3" alt="{{ t.client_name }}">
                         {% else %}
-                        <div class="testimonial-photo me-3 bg-light-custom d-flex align-items-center justify-content-center">
-                            <i class="bi bi-person" style="color:#8b6ff0;"></i>
+                        <div class="testimonial-photo me-3 d-flex align-items-center justify-content-center border">
+                            <i class="bi bi-person sig-accent"></i>
                         </div>
                         {% endif %}
                         <div>
                             <h6 class="mb-0 fw-bold">{{ t.client_name }}</h6>
-                            <small class="text-secondary">{{ t.client_designation }}{% if t.client_company %}, {{ t.client_company }}{% endif %}</small>
+                            <small class="text-secondary">{{ t.client_designation }}{% if t.client_company %}, {{
+                                t.client_company }}{% endif %}</small>
                         </div>
                     </div>
                 </div>
@@ -424,30 +400,34 @@
 </section>
 {% endif %}
 
-<!-- CTA -->
-<section class="section-padding cta-section">
-    <div class="container text-center text-white">
-        <h2 class="fw-bold mb-3">Ready to start your project?</h2>
-        <p class="text-white-50 mb-4">Let's discuss how I can help build your custom web application, Shopify store, or AI solution.</p>
-        <a href="{% url 'contact' %}" class="btn btn-primary-custom btn-lg">Get In Touch <i class="bi bi-send ms-1"></i></a>
+<!-- CONTACT & PROJECT INQUIRY -->
+<section class="section-padding border-top" style="border-color: var(--border-subtle) !important;" id="contact">
+    <div class="container text-center reveal">
+        <span class="section-label">Start a Project</span>
+        <h2 class="section-title mt-1 mb-3">Let's Build Something Meaningful</h2>
+        <p class="text-secondary mx-auto mb-4" style="max-width: 600px;">
+            Open for freelance website development, custom web applications, ERPNext/Frappe solutions, e-commerce, and
+            AI integration.
+        </p>
+        <div class="d-flex flex-wrap gap-3 justify-content-center mb-4">
+            <a href="mailto:{% if profile %}{{ profile.email }}{% else %}gadgikunal202@gmail.com{% endif %}"
+                class="ai-contact-pill">
+                <i class="bi bi-envelope sig-accent"></i> Email
+            </a>
+            <a href="https://wa.me/917226805665" target="_blank" rel="noopener noreferrer" class="ai-contact-pill">
+                <i class="bi bi-whatsapp text-success"></i> WhatsApp
+            </a>
+            <a href="https://www.linkedin.com/in/kunal-gadgi-025b062a1/" target="_blank" rel="noopener noreferrer"
+                class="ai-contact-pill">
+                <i class="bi bi-linkedin sig-accent"></i> LinkedIn
+            </a>
+            <a href="https://github.com/Kunalgadgi" target="_blank" rel="noopener noreferrer" class="ai-contact-pill">
+                <i class="bi bi-github"></i> GitHub
+            </a>
+        </div>
+        <a href="{% url 'contact' %}" class="sig-btn-primary btn-magnetic">
+            Send a Project Inquiry <i class="bi bi-arrow-right"></i>
+        </a>
     </div>
 </section>
-
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const cursorGlow = document.getElementById('cursorGlow');
-        const heroSection = document.getElementById('home');
-        
-        heroSection.addEventListener('mousemove', function(e) {
-            cursorGlow.style.left = e.clientX + 'px';
-            cursorGlow.style.top = e.clientY + 'px';
-            cursorGlow.style.opacity = '1';
-        });
-        
-        heroSection.addEventListener('mouseleave', function() {
-            cursorGlow.style.opacity = '0';
-        });
-    });
-</script>
-
 {% endblock %}
