@@ -50,6 +50,19 @@ if (!sessionStorage.getItem('portfolioIntroSeen')) {
 }
 </script>
 
+<!-- Reusable Page Transition Overlay (runs on refresh & internal navigation, after initial photo intro) -->
+<div id="pageTransitionOverlay" class="page-transition-overlay" aria-hidden="true" style="display: none;">
+    <div class="pt-inner text-center">
+        <div class="pt-brand" id="pageTransitionName">{% if profile %}{{ profile.full_name }}{% else %}Kunal Gadgi{% endif %}</div>
+        <div class="pt-line mx-auto mt-3"></div>
+    </div>
+</div>
+<script>
+if (sessionStorage.getItem('portfolioIntroSeen')) {
+    document.getElementById('pageTransitionOverlay').style.display = 'flex';
+}
+</script>
+
 <!-- Reusable Click-to-Explore Detail Drawer -->
 <div class="detail-drawer-backdrop" id="detailDrawerBackdrop" aria-hidden="true"></div>
 <aside class="detail-drawer" id="detailDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">

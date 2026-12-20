@@ -165,6 +165,43 @@ document.addEventListener('DOMContentLoaded', function () {
         requestAnimationFrame(step);
     }
 
+    // Reusable 2.2s "Kunal Gadgi" letter-by-letter page transition (refresh & internal navigation)
+    const ptOverlay = document.getElementById('pageTransitionOverlay');
+    const ptName = document.getElementById('pageTransitionName');
+    const runPageTransition = () => {
+        if (!ptOverlay || !sessionStorage.getItem('portfolioIntroSeen')) return;
+        ptOverlay.style.display = 'flex';
+        ptOverlay.classList.remove('is-hidden', 'is-animating');
+
+        if (ptName) {
+            const text = ptName.textContent.trim();
+            ptName.innerHTML = text.split('').map((ch) =>
+                ch === ' ' ? '<span class="pt-letter">&nbsp;</span>' : `<span class="pt-letter">${ch}</span>`
+            ).join('');
+            ptName.querySelectorAll('.pt-letter').forEach((span, idx) => {
+                setTimeout(() => span.classList.add('is-visible'), 120 + idx * 85);
+            });
+        }
+
+        requestAnimationFrame(() => ptOverlay.classList.add('is-animating'));
+
+        setTimeout(() => {
+            ptOverlay.classList.add('is-hidden');
+            setTimeout(() => { ptOverlay.style.display = 'none'; }, 550);
+        }, 1750);
+    };
+
+    if (ptOverlay && sessionStorage.getItem('portfolioIntroSeen')) {
+        runPageTransition();
+    }
+
+    // Ensure clean state on browser back/forward navigation (bfcache)
+    window.addEventListener('pageshow', (e) => {
+        if (e.persisted && ptOverlay && sessionStorage.getItem('portfolioIntroSeen')) {
+            runPageTransition();
+        }
+    });
+
     // Magnetic buttons on desktop
     if (window.matchMedia('(pointer: fine)').matches) {
         document.querySelectorAll('.btn-magnetic').forEach((btn) => {

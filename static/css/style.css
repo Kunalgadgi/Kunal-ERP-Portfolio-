@@ -3706,13 +3706,16 @@ main {
 }
 
 @media (max-width: 991px) {
+
     .zz-timeline::before,
     .zz-node {
         display: none;
     }
+
     .zz-row {
         padding: 24px 0;
     }
+
     .zz-reveal-left,
     .zz-reveal-right {
         transform: translateY(18px);
@@ -3756,12 +3759,16 @@ main {
 
 /* Respect OS reduced-motion preference */
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+
+    *,
+    *::before,
+    *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
+
     .reveal {
         opacity: 1 !important;
         transform: none !important;
@@ -3797,4 +3804,168 @@ body.intro-locked {
     transform: scale(1.08);
     border-color: #60a5fa;
     box-shadow: 0 4px 16px rgba(59, 130, 246, 0.4);
+}
+
+
+/* =====================================================================
+   REUSABLE 2-3s "KUNAL GADGI" PAGE TRANSITION OVERLAY
+   ===================================================================== */
+.page-transition-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9995;
+    background: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.14), transparent 55%), #060913;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s;
+}
+
+.page-transition-overlay.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.pt-brand {
+    font-family: 'Space Grotesk', 'Poppins', sans-serif;
+    font-size: clamp(2rem, 5.5vw, 3.6rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #f8fafc;
+    text-shadow: 0 0 28px rgba(59, 130, 246, 0.38);
+}
+
+.pt-letter {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(16px);
+    transition: opacity 0.45s ease, filter 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pt-letter.is-visible {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+}
+
+.pt-line {
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #3b82f6, #60a5fa, transparent);
+    border-radius: 999px;
+    transition: width 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page-transition-overlay.is-animating .pt-line {
+    width: min(220px, 60vw);
+}
+
+
+/* =====================================================================
+   MOBILE RESPONSIVE FIXES — INTRO SCREEN & NAVBAR (DESKTOP UNCHANGED)
+   ===================================================================== */
+@media (max-width: 991px) {
+    /* Mobile Intro: keep face completely clear, anchor text + loader cleanly at bottom */
+    .intro-fullscreen {
+        height: 100dvh;
+    }
+
+    .intro-scrim {
+        background: linear-gradient(
+            180deg,
+            rgba(7, 8, 12, 0.18) 0%,
+            rgba(7, 8, 12, 0.25) 38%,
+            rgba(7, 8, 12, 0.82) 72%,
+            rgba(7, 8, 12, 0.96) 100%
+        );
+    }
+
+    .intro-fg {
+        justify-content: flex-end;
+        align-items: center;
+        text-align: center;
+        padding-top: 24px;
+        padding-bottom: max(32px, env(safe-area-inset-bottom));
+        gap: 22px;
+    }
+
+    .intro-text-block {
+        width: 100%;
+        max-width: 340px;
+    }
+
+    .intro-eyebrow {
+        font-size: 0.7rem;
+        letter-spacing: 1.6px;
+        margin-bottom: 6px;
+    }
+
+    .intro-hero-title {
+        font-size: clamp(2.1rem, 9.5vw, 2.85rem);
+        margin-bottom: 8px;
+    }
+
+    .intro-hero-sub {
+        font-size: 0.88rem;
+        margin: 0 auto;
+    }
+
+    .intro-loader-footer {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+    }
+
+    /* Mobile Navbar: brand + hamburger on top row, dropdown full-width below */
+    .custom-navbar {
+        padding-top: 12px;
+    }
+
+    .navbar-pill-wrap {
+        flex-wrap: wrap;
+        border-radius: 20px;
+        padding: 10px 14px;
+    }
+
+    .navbar-pill-wrap .navbar-brand {
+        font-size: 1rem;
+    }
+
+    .navbar-pill-wrap .nav-avatar {
+        width: 34px;
+        height: 34px;
+    }
+
+    .navbar-pill-wrap .navbar-toggler {
+        margin-left: auto;
+    }
+
+    .navbar-pill-wrap .navbar-collapse {
+        width: 100%;
+        flex-basis: 100%;
+        margin-top: 12px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border-subtle);
+    }
+
+    .navbar-pill-wrap .nav-pill-links {
+        background: transparent;
+        border-radius: 12px;
+        padding: 0;
+        gap: 4px;
+        width: 100%;
+    }
+
+    .navbar-pill-wrap .nav-pill-links .nav-link {
+        width: 100%;
+        text-align: left;
+        padding: 11px 14px;
+        border-radius: 12px;
+        white-space: nowrap;
+    }
 }
