@@ -1,141 +1,108 @@
 {% extends "base.html" %}
 {% load static %}
+{% block title %}Case Studies | Kunal Gadgi{% endblock %}
+{% block meta_description %}Real-world ERPNext, Frappe, and custom web application case studies across manufacturing, chemical, food processing, foundry, packaging, energy, and logistics.{% endblock %}
 {% block content %}
-<section class="section-padding position-relative page-hero-section case-studies-hero">
-    <div class="cursor-glow" id="cursorGlowCaseStudies"></div>
-    <div class="container position-relative z-10">
-        <div class="text-center mb-5">
-            <span class="section-label">My Work</span>
-            <h1 class="fw-bold mb-4 display-5 premium-gradient-text"> Case Studies</h1>
-            <p class="text-secondary mb-4 lead"> Real-world ERPNext implementations and solutions across various industries. </p>
+<section class="sig-hero" style="padding-bottom: 56px;">
+    <div class="sig-hero-grid"></div>
+    <div class="container position-relative z-10 text-center">
+        <span class="ai-tech-pill lg mb-3 d-inline-block">Selected Case Studies</span>
+        <h1 class="sig-headline mb-3" style="font-size: clamp(2.1rem, 4.4vw, 3.4rem);">
+            Case <span class="sig-accent">Studies</span>
+        </h1>
+        <p class="fs-5 text-secondary mx-auto mb-0" style="max-width: 680px;">
+            Alternating showcase of real-world ERPNext, Frappe, and custom business software implementations.
+        </p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-5">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="manufacturing">Manufacturing</button>
+            <button type="button" class="filter-btn" data-filter="chemical">Chemical</button>
+            <button type="button" class="filter-btn" data-filter="food processing">Food Processing</button>
+            <button type="button" class="filter-btn" data-filter="foundry">Foundry</button>
+            <button type="button" class="filter-btn" data-filter="packaging">Packaging</button>
+            <button type="button" class="filter-btn" data-filter="energy">Energy</button>
+            <button type="button" class="filter-btn" data-filter="logistics">Logistics</button>
         </div>
-        <div class="case-studies-scroll">
-            <div class="case-study-scroll-item">
-                <div class="case-study-card">
-                    <div class="case-study-img">
-                        <img src="{% static 'images/metal.jpg' %}" alt="Metal Industries">
-                    </div>
-                    <div class="p-4">
-                        <div class="mb-3">
-                            <span class="case-badge">Manufacturing</span>
+
+        <div class="row g-4" id="caseStudyGrid">
+            {% for study in case_studies %}
+            <div class="col-md-6 case-study-item reveal" data-category="{{ study.badge|lower }}">
+                <a href="{% url 'case_study_detail' study.slug %}" class="text-decoration-none d-block h-100">
+                    <div class="ai-project-card h-100">
+                        <div class="cs-thumb-img">
+                            <img src="{% static study.image %}" alt="{{ study.title }}" loading="lazy">
+                            <span class="ai-project-badge">{{ study.badge }}</span>
                         </div>
-                        <h5 class="fw-bold mb-3">Metal Industries</h5>
-                        <p class="text-secondary small mb-0">Complete ERPNext implementation for metal manufacturing industry with production planning, inventory management, and quality control.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="case-study-scroll-item">
-                <div class="case-study-card">
-                    <div class="case-study-img">
-                        <img src="{% static 'images/biogas.jpg' %}" alt="Bio Gas">
-                    </div>
-                    <div class="p-4">
-                        <div class="mb-3">
-                            <span class="case-badge">Energy</span>
+                        <div class="p-4 d-flex flex-column">
+                            <h5 class="fw-bold mb-2">{{ study.title }}</h5>
+                            <p class="text-secondary small mb-3 flex-grow-1">{{ study.summary|truncatewords:22 }}</p>
+                            <div class="d-flex flex-wrap gap-1 mb-3">
+                                {% for tech in study.tech_stack|slice:":4" %}
+                                <span class="ai-tech-pill">{{ tech }}</span>
+                                {% endfor %}
+                            </div>
+                            <span class="ai-card-link">
+                                View Case Study <i class="bi bi-arrow-right ms-1"></i>
+                            </span>
                         </div>
-                        <h5 class="fw-bold mb-3">Bio Gas</h5>
-                        <p class="text-secondary small mb-0">ERPNext setup for bio gas production facility with raw material tracking, production monitoring, and distribution management.</p>
                     </div>
-                </div>
+                </a>
             </div>
-            <div class="case-study-scroll-item">
-                <div class="case-study-card">
-                    <div class="case-study-img">
-                        <img src="{% static 'images/gps.jpg' %}" alt="GPS Tracking">
-                    </div>
-                    <div class="p-4">
-                        <div class="mb-3">
-                            <span class="case-badge">Logistics</span>
-                        </div>
-                        <h5 class="fw-bold mb-3">GPS Tracking</h5>
-                        <p class="text-secondary small mb-0">Integrated GPS tracking system with SIM card inventory management, renewal history tracking, and automated alerts for fleet management.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="case-study-scroll-item">
-                <div class="case-study-card">
-                    <div class="case-study-img">
-                        <img src="{% static 'images/manu with sub.jpg' %}" alt="Manufacturing with Subcontracting">
-                    </div>
-                    <div class="p-4">
-                        <div class="mb-3">
-                            <span class="case-badge">Manufacturing</span>
-                        </div>
-                        <h5 class="fw-bold mb-3">Manufacturing with Sub</h5>
-                        <p class="text-secondary small mb-0">End-to-end manufacturing ERP with subcontractor management, work order tracking, and quality assurance for outsourced production.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="case-study-scroll-item">
-                <div class="case-study-card">
-                    <div class="case-study-img">
-                        <img src="{% static 'images/corrug.jpg' %}" alt="Corrugate Box">
-                    </div>
-                    <div class="p-4">
-                        <div class="mb-3">
-                            <span class="case-badge">Packaging</span>
-                        </div>
-                        <h5 class="fw-bold mb-3">Corrugate Box</h5>
-                        <p class="text-secondary small mb-0">Complete ERPNext solution for corrugated box manufacturing with order management, production scheduling, and delivery tracking.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="case-study-scroll-item">
-                <div class="case-study-card">
-                    <div class="case-study-img">
-                        <img src="{% static 'images/hbr.jpg' %}" alt="HBR48 HBR Liquid">
-                    </div>
-                    <div class="p-4">
-                        <div class="mb-3">
-                            <span class="case-badge">Chemical</span>
-                        </div>
-                        <h5 class="fw-bold mb-3">HBR48 HBR Liquid</h5>
-                        <p class="text-secondary small mb-0">Specialized ERPNext implementation for chemical manufacturing with batch tracking, formula management, and regulatory compliance.</p>
-                    </div>
-                </div>
-            </div>
+            {% endfor %}
         </div>
     </div>
 </section>
+
+<!-- CONTACT & PROJECT INQUIRY CTA -->
+<section class="section-padding bg-light-custom border-top" style="border-color: var(--border-subtle) !important;">
+    <div class="container text-center reveal">
+        <span class="section-label">Start a Project</span>
+        <h2 class="section-title mt-1 mb-3">Need a Similar ERPNext or Web Solution?</h2>
+        <p class="text-secondary mx-auto mb-4" style="max-width: 600px;">
+            Let's discuss your business workflow, custom module, or full-stack web application. Available for freelance projects and ERPNext consulting.
+        </p>
+        <div class="d-flex flex-wrap gap-3 justify-content-center mb-4">
+            <a href="mailto:{% if profile %}{{ profile.email }}{% else %}gadgikunal202@gmail.com{% endif %}" class="ai-contact-pill">
+                <i class="bi bi-envelope sig-accent"></i> Email
+            </a>
+            <a href="https://wa.me/917226805665" target="_blank" rel="noopener noreferrer" class="ai-contact-pill">
+                <i class="bi bi-whatsapp text-success"></i> WhatsApp
+            </a>
+            <a href="https://www.linkedin.com/in/kunal-gadgi-025b062a1/" target="_blank" rel="noopener noreferrer" class="ai-contact-pill">
+                <i class="bi bi-linkedin sig-accent"></i> LinkedIn
+            </a>
+            <a href="https://github.com/Kunalgadgi" target="_blank" rel="noopener noreferrer" class="ai-contact-pill">
+                <i class="bi bi-github"></i> GitHub
+            </a>
+        </div>
+        <a href="{% url 'contact' %}" class="sig-btn-primary btn-magnetic">
+            Get In Touch <i class="bi bi-arrow-right"></i>
+        </a>
+    </div>
+</section>
+
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const scrollContainer = document.querySelector('.case-studies-scroll');
-        
-        scrollContainer.addEventListener('wheel', (e) => {
-            if (e.deltaY !== 0) {
-                const maxScrollLeft = scrollContainer.scrollWidth - scrollContainer.clientWidth;
-                
-                // If at the end, allow page scroll
-                if (scrollContainer.scrollLeft >= maxScrollLeft && e.deltaY > 0) {
-                    return;
-                }
-                
-                // If at the start and scrolling left, allow page scroll
-                if (scrollContainer.scrollLeft <= 0 && e.deltaY < 0) {
-                    return;
-                }
-                
-                // Otherwise, convert vertical scroll to horizontal
-                e.preventDefault();
-                scrollContainer.scrollLeft += e.deltaY;
-            }
+document.addEventListener('DOMContentLoaded', function () {
+    const buttons = document.querySelectorAll('.filter-btn[data-filter]');
+    const items = document.querySelectorAll('.case-study-item[data-category]');
+
+    buttons.forEach(btn => {
+        btn.addEventListener('click', function () {
+            const filter = this.getAttribute('data-filter');
+            buttons.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+
+            items.forEach(item => {
+                const cat = item.getAttribute('data-category');
+                item.style.display = (filter === 'all' || cat === filter) ? '' : 'none';
+            });
         });
-        
-        // Cursor glow effect
-        const cursorGlow = document.getElementById('cursorGlowCaseStudies');
-        const pageSection = document.querySelector('.page-hero-section');
-        
-        if (pageSection && cursorGlow) {
-            pageSection.addEventListener('mousemove', function(e) {
-                cursorGlow.style.left = e.clientX + 'px';
-                cursorGlow.style.top = e.clientY + 'px';
-                cursorGlow.style.opacity = '1';
-            });
-            
-            pageSection.addEventListener('mouseleave', function() {
-                cursorGlow.style.opacity = '0';
-            });
-        }
     });
+});
 </script>
 {% endblock %}

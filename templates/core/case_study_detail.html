@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ study.title }} | Case Study{% endblock %}
+{% block meta_description %}{{ study.summary }}{% endblock %}
+{% block content %}
+<section class="sig-hero" style="padding-bottom: 56px;">
+    <div class="sig-hero-grid"></div>
+    <div class="container position-relative z-10">
+        <a href="{% url 'case_studies' %}" class="sig-btn-secondary py-2 px-3 small mb-4">
+            <i class="bi bi-arrow-left"></i> Back to Case Studies
+        </a>
+
+        <div class="row g-4 align-items-start">
+            <!-- LATCH-inspired Editorial Metadata Rail -->
+            <div class="col-lg-3 reveal">
+                <div class="cs-meta-rail">
+                    <div class="cs-meta-item">
+                        <div class="cs-meta-label">Project</div>
+                        <div class="cs-meta-value">{{ study.title }}</div>
+                    </div>
+                    <div class="cs-meta-item">
+                        <div class="cs-meta-label">Industry</div>
+                        <div class="cs-meta-value">{{ study.badge }}</div>
+                    </div>
+                    <div class="cs-meta-item">
+                        <div class="cs-meta-label">Role</div>
+                        <div class="cs-meta-value">ERPNext Functional &amp; Full Stack Developer</div>
+                    </div>
+                    <div class="cs-meta-item">
+                        <div class="cs-meta-label">Status</div>
+                        <div class="cs-meta-value"><span style="color:#22c55e;">&bull;</span> Deployed</div>
+                    </div>
+                    {% if study.website %}
+                    <div class="cs-meta-item mb-0">
+                        <a href="{{ study.website }}" target="_blank" rel="noopener noreferrer"
+                            class="sig-btn-primary py-2 px-3 small">
+                            Live Website <i class="bi bi-box-arrow-up-right"></i>
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Main Title + Hero Image -->
+            <div class="col-lg-9 reveal">
+                <span class="ai-tech-pill lg mb-3 d-inline-block">Case Study</span>
+                <h1 class="sig-headline mb-3" style="font-size: clamp(2rem, 4.2vw, 3.3rem);">{{ study.title }}</h1>
+                <p class="fs-5 text-secondary mb-4" style="max-width: 720px;">{{ study.summary }}</p>
+
+                <div class="detail-hero-compact">
+                    <img src="{% static study.image %}" alt="{{ study.title }}"
+                        data-lightbox-img="{% static study.image %}" title="Click to enlarge">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <!-- Numbered Interactive Cards (Click to expand in drawer) -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-4 reveal">
+                <div class="bento-card" data-detail-trigger data-detail-badge="01 &bull; Overview"
+                    data-detail-title="Project Overview" data-detail-desc="{{ study.overview }}"
+                    data-detail-tech="{{ study.tech_stack|join:', ' }}">
+                    <span class="process-num">01 &bull; Overview</span>
+                    <h5 class="fw-bold mb-2">Project Goal</h5>
+                    <p class="text-secondary small mb-0">{{ study.overview|truncatewords:28 }}</p>
+                </div>
+            </div>
+            <div class="col-md-4 reveal">
+                <div class="bento-card" data-detail-trigger data-detail-badge="02 &bull; Challenge"
+                    data-detail-title="The Problem" data-detail-desc="{{ study.problem }}">
+                    <span class="process-num">02 &bull; Challenge</span>
+                    <h5 class="fw-bold mb-2">The Problem</h5>
+                    <p class="text-secondary small mb-0">{{ study.problem|truncatewords:28 }}</p>
+                </div>
+            </div>
+            <div class="col-md-4 reveal">
+                <div class="bento-card" data-detail-trigger data-detail-badge="03 &bull; Solution"
+                    data-detail-title="The Solution" data-detail-desc="{{ study.solution }}"
+                    data-detail-features="{{ study.features|join:'|' }}"
+                    data-detail-tech="{{ study.tech_stack|join:', ' }}">
+                    <span class="process-num">03 &bull; Solution</span>
+                    <h5 class="fw-bold mb-2">The Solution</h5>
+                    <p class="text-secondary small mb-0">{{ study.solution|truncatewords:28 }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-5">
+            <div class="col-lg-7 reveal">
+                <div class="bento-card">
+                    <span class="section-label">Key Deliverables</span>
+                    <h3 class="fw-bold mt-1 mb-4">Main Features &amp; Responsibilities</h3>
+                    <ul class="list-unstyled mb-0 ai-feature-list">
+                        {% for feat in study.features %}
+                        <li class="is-clickable" data-detail-trigger
+                            data-detail-badge="{{ study.badge }} &bull; Feature" data-detail-title="{{ feat }}"
+                            data-detail-desc="Implemented as part of the {{ study.title }} solution to streamline daily operations, improve data accuracy, and support team visibility."
+                            data-detail-tech="{{ study.tech_stack|join:', ' }}">
+                            <i class="bi bi-check2-circle me-2"></i><span>{{ feat }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-5 reveal">
+                <div class="bento-card">
+                    <span class="section-label">Architecture</span>
+                    <h3 class="fw-bold mt-1 mb-4">Technology Stack</h3>
+                    <div class="d-flex flex-wrap gap-2">
+                        {% for tech in study.tech_stack %}
+                        <span class="ai-tech-pill lg">{{ tech }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% if study.screenshots %}
+        <div class="mb-5 reveal">
+            <span class="section-label">Visual Preview</span>
+            <h3 class="fw-bold mt-1 mb-4">Screenshots</h3>
+            <div class="row g-3">
+                {% for shot in study.screenshots %}
+                <div class="col-6 col-md-4">
+                    <div class="detail-shot-compact">
+                        <img src="{% static shot %}" alt="{{ study.title }} screenshot {{ forloop.counter }}"
+                            data-lightbox-img="{% static shot %}" loading="lazy" title="Click to enlarge">
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Development Process -->
+        <div class="mb-5 reveal">
+            <span class="section-label">Execution</span>
+            <h3 class="fw-bold mt-1 mb-4">Development Process</h3>
+            <div class="row g-3 row-cols-1 row-cols-sm-2 row-cols-lg-4">
+                <div class="col">
+                    <div class="process-step">
+                        <span class="process-num">01</span>
+                        <h6 class="fw-bold mb-1">Planning</h6>
+                        <p class="text-secondary small mb-0">Requirement mapping, DocTypes, and workflow design.</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="process-step">
+                        <span class="process-num">02</span>
+                        <h6 class="fw-bold mb-1">Development</h6>
+                        <p class="text-secondary small mb-0">Configuration, custom scripts, reports, and API setup.</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="process-step">
+                        <span class="process-num">03</span>
+                        <h6 class="fw-bold mb-1">Testing</h6>
+                        <p class="text-secondary small mb-0">End-to-end validation, edge cases, and role permissions.</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="process-step">
+                        <span class="process-num">04</span>
+                        <h6 class="fw-bold mb-1">Deployment</h6>
+                        <p class="text-secondary small mb-0">Live rollout, user handover, and ongoing support.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pt-4 border-top"
+            style="border-color: var(--border-subtle) !important;">
+            {% if prev_study %}
+            <a href="{% url 'case_study_detail' prev_study.slug %}" class="sig-btn-secondary py-2 px-3 small">
+                <i class="bi bi-arrow-left"></i> {{ prev_study.title }}
+            </a>
+            {% else %}
+            <span></span>
+            {% endif %}
+
+            {% if next_study %}
+            <a href="{% url 'case_study_detail' next_study.slug %}" class="sig-btn-primary py-2 px-3 small">
+                {{ next_study.title }} <i class="bi bi-arrow-right"></i>
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,132 +1,212 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}{% if profile %}{{ profile.full_name }} | {{ profile.title }}{% else %}Freelance Developer Portfolio{% endif %}{% endblock %}</title>
-    <meta name="description" content="{% if profile %}{{ profile.tagline }}{% else %}Freelance Full Stack Developer specializing in Python, Django, Shopify, and modern web technologies.{% endif %}">
+    <title>{% block title %}{% if profile %}{{ profile.full_name }} | {{ profile.title }}{% else %}Kunal Gadgi{% endif %}{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}{% if profile %}{{ profile.tagline }}{% else %}Kunal Gadgi — Full Stack Developer, Website Developer, and ERPNext Functional & Implementation Consultant specializing in Python, Django, Frappe, JavaScript, React, and AI integration.{% endif %}{% endblock %}">
 
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
     <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     {% block extra_css %}{% endblock %}
 </head>
-<body>
 
-<!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar">
-    <div class="container">
-        <div class="navbar-pill-wrap d-flex align-items-center justify-content-between w-100">
-            <a class="navbar-brand" href="{% url 'home' %}">
-                <span class="brand-logo">{{ profile.full_name|default:"KG"|slice:":1" }}</span>
-                {% if profile %}{{ profile.full_name }}{% else %}Kunal Gadgi{% endif %}
-            </a>
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse flex-grow-0" id="navMenu">
-                <ul class="navbar-nav nav-pill-links flex-lg-row">
-                    <li class="nav-item"><a class="nav-link {% if request.path == '/' %}active-link{% endif %}" href="{% url 'home' %}">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
-                    <li class="nav-item"><a class="nav-link {% if '/portfolio' in request.path or '/projects' in request.path %}active-link{% endif %}" href="{% url 'portfolio' %}">Portfolio</a></li>
-                    <li class="nav-item"><a class="nav-link {% if '/case-studies' in request.path %}active-link{% endif %}" href="{% url 'case_studies' %}">Case Studies</a></li>
-                </ul>
+<body data-theme="dark">
+<div id="scrollProgressBar" class="scroll-progress-bar" aria-hidden="true"></div>
+<!-- Full-Screen One-Time Session Intro (100vw x 100vh) -->
+<div id="introOverlay" class="intro-fullscreen" aria-hidden="true" style="display: none;">
+    <img class="intro-bg-photo" src="{% if profile and profile.profile_photo %}{{ profile.profile_photo.url }}{% else %}{% static 'images/profilephoto.jpg' %}{% endif %}" alt="{% if profile %}{{ profile.full_name }}{% else %}Kunal Gadgi{% endif %}">
+    <div class="intro-scrim"></div>
+    <div class="intro-fg container">
+        <div class="intro-text-block">
+            <p class="intro-eyebrow mb-2">FULL STACK DEVELOPER &bull; 2+ YEARS EXPERIENCE</p>
+            <h1 class="intro-hero-title mb-2" id="introName">{% if profile %}{{ profile.full_name }}{% else %}Kunal Gadgi{% endif %}</h1>
+            <p class="intro-hero-sub mb-0">Website Developer &bull; ERPNext Consultant &bull; AI/ML Learner</p>
+        </div>
+        <div class="intro-loader-footer">
+            <div class="intro-progress-wrap">
+                <div class="intro-progress-bar" id="introProgressBar"></div>
             </div>
-            <div class="d-flex align-items-center gap-3">
-                <button class="btn btn-theme-toggle d-none d-lg-inline-flex align-items-center" id="themeToggle">
-                    <i class="bi bi-moon" id="themeIcon"></i>
-                </button>
-                <a class="btn btn-lets-talk d-none d-lg-inline-flex align-items-center" href="{% url 'contact' %}">Let's Talk <i class="bi bi-arrow-right ms-2"></i></a>
-            </div>
+            <span class="intro-percent" id="introPercent">1%</span>
         </div>
     </div>
-</nav>
-
-{% if messages %}
-<div class="container mt-5 pt-5">
-    {% for message in messages %}
-    <div class="alert alert-{{ message.tags }} alert-dismissible fade show mt-3" role="alert">
-        {{ message }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-    {% endfor %}
 </div>
-{% endif %}
+<script>
+if (!sessionStorage.getItem('portfolioIntroSeen')) {
+    document.getElementById('introOverlay').style.display = 'block';
+    document.documentElement.classList.add('intro-locked');
+    document.body.classList.add('intro-locked');
+}
+</script>
 
-<main>
-    {% block content %}{% endblock %}
-</main>
-
-<!-- Footer -->
-<footer class="footer-section position-relative border-top pt-5 pb-4 overflow-hidden">
-    <div class="footer-gradient-top"></div>
-    <div class="footer-glow"></div>
-    <div class="container position-relative z-10">
-        <div class="row gy-4 mb-5">
-            <div class="col-lg-5">
-                <a href="{% url 'home' %}" class="text-decoration-none mb-4 d-inline-block">
-                    <h3 class="h2 fw-bold mb-2 footer-name"> {% if profile %}{{ profile.full_name }}{% else %}Kunal Gadgi{% endif %} </h3>
-                    <div class="footer-underline"></div>
-                </a>
-                <p class="text-secondary mb-4" style="max-width: 400px;">
-                    {% if profile %}{{ profile.tagline }}{% else %}Freelance Full Stack Developer specializing in Python, Django, Shopify, and modern web technologies.{% endif %}
-                </p>
-                <div>
-                    <a href="mailto:{% if profile %}{{ profile.email }}{% else %}gadgikunal202@gmail.com{% endif %}" class="btn btn-outline-primary btn-sm">
-                        <i class="bi bi-envelope me-2"></i> Get in touch
-                    </a>
-                </div>
-            </div>
-            <div class="col-md-4 col-lg-2">
-                <h6 class="fw-bold text-uppercase mb-4" style="letter-spacing: 1px;">Navigation</h6>
-                <ul class="list-unstyled footer-nav-links">
-                    <li><a href="{% url 'home' %}"><span class="footer-bullet"></span> Home</a></li>
-                    <li><a href="{% url 'about' %}"><span class="footer-bullet"></span> About</a></li>
-                    <li><a href="{% url 'project_list' %}"><span class="footer-bullet"></span> Portfolio</a></li>
-                    <li><a href="{% url 'case_studies' %}"><span class="footer-bullet"></span> Case Studies</a></li>
-                    <li><a href="{% url 'contact' %}"><span class="footer-bullet"></span> Contact</a></li>
-                </ul>
-            </div>
-            <div class="col-md-4 col-lg-2">
-                <h6 class="fw-bold text-uppercase mb-4" style="letter-spacing: 1px;">Services</h6>
-                <ul class="list-unstyled footer-nav-links">
-                    <li><a href="https://wa.me/917226805665?text=Hi, I'm interested in Web Development services" target="_blank"><span class="footer-bullet"></span> Web Development</a></li>
-                    <li><a href="https://wa.me/917226805665?text=Hi, I'm interested in Shopify Development services" target="_blank"><span class="footer-bullet"></span> Shopify Development</a></li>
-                    <li><a href="https://wa.me/917226805665?text=Hi, I'm interested in Custom Applications services" target="_blank"><span class="footer-bullet"></span> Custom Applications</a></li>
-                    <li><a href="https://wa.me/917226805665?text=Hi, I'm interested in AI/ML Solutions services" target="_blank"><span class="footer-bullet"></span> AI/ML Solutions</a></li>
-                </ul>
-            </div>
-            <div class="col-md-4 col-lg-3">
-                <h6 class="fw-bold text-uppercase mb-4" style="letter-spacing: 1px;">Social Links</h6>
-                <div class="d-flex flex-wrap gap-2">
-                    <a href="https://github.com/Kunalgadgi" target="_blank" class="footer-social-icon"><i class="bi bi-github"></i></a>
-                    <a href="https://www.linkedin.com/in/kunal-gadgi-025b062a1/" target="_blank" class="footer-social-icon linkedin"><i class="bi bi-linkedin"></i></a>
-                    <a href="https://wa.me/917226805665" target="_blank" class="footer-social-icon whatsapp"><i class="bi bi-whatsapp"></i></a>
-                    <a href="" target="_blank" class="footer-social-icon"><i class="bi bi-twitter-x"></i></a>
-                    <a href="https://instagram.com/kunal_gadgi" target="_blank" class="footer-social-icon instagram"><i class="bi bi-instagram"></i></a>
-                </div>
-            </div>
+<!-- Reusable Click-to-Explore Detail Drawer -->
+<div class="detail-drawer-backdrop" id="detailDrawerBackdrop" aria-hidden="true"></div>
+<aside class="detail-drawer" id="detailDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="detail-drawer-header">
+        <span class="ai-tech-pill" id="drawerBadge">Details</span>
+        <button type="button" class="detail-drawer-close" id="drawerClose" aria-label="Close details">
+            <i class="bi bi-x-lg"></i>
+        </button>
+    </div>
+    <div class="detail-drawer-body">
+        <h3 class="fw-bold mb-3" id="drawerTitle"></h3>
+        <p class="text-secondary mb-4" id="drawerDesc"></p>
+        <div class="mb-4" id="drawerFeaturesWrap" style="display:none;">
+            <div class="small text-uppercase fw-semibold text-secondary mb-2" style="letter-spacing: 1px;">Highlights</div>
+            <ul class="list-unstyled ai-feature-list mb-0" id="drawerFeatures"></ul>
         </div>
-        <hr class="border-secondary">
-        <div class="pt-4 d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
-            <p class="text-secondary mb-0 text-center text-md-start">&copy; {% now "Y" %} {% if profile %}{{ profile.full_name }}{% else %}Kunal Gadgi{% endif %}. All rights reserved.</p>
-            <div class="d-flex gap-4">
-                <a href="#" class="text-secondary text-decoration-none">Privacy Policy</a>
-                <a href="#" class="text-secondary text-decoration-none">Terms of Service</a>
-            </div>
+        <div class="mb-4" id="drawerTechWrap" style="display:none;">
+            <div class="small text-uppercase fw-semibold text-secondary mb-2" style="letter-spacing: 1px;">Technologies</div>
+            <div class="d-flex flex-wrap gap-2" id="drawerTech"></div>
         </div>
     </div>
-</footer>
+    <div class="detail-drawer-footer d-flex flex-wrap gap-2" id="drawerFooter">
+        <a href="{% url 'contact' %}" class="sig-btn-primary py-2 px-3 small" id="drawerCta">Inquire Now <i class="bi bi-arrow-right"></i></a>
+        <a href="#" class="sig-btn-secondary py-2 px-3 small" id="drawerCaseStudyLink" style="display:none;">View Full Case Study <i class="bi bi-box-arrow-up-right"></i></a>
+    </div>
+</aside>
+<!-- Custom Desktop Cursor -->
+<div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
 
-<!-- Bootstrap JS Bundle -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
-<script src="{% static 'js/main.js' %}"></script>
-{% block extra_js %}{% endblock %}
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar">
+        <div class="container">
+            <div class="navbar-pill-wrap d-flex align-items-center justify-content-between w-100">
+                <a class="navbar-brand" href="{% url 'home' %}">
+                    <img src="{% if profile and profile.profile_photo %}{{ profile.profile_photo.url }}{% else %}{% static 'images/profilephoto.jpg' %}{% endif %}" alt="{% if profile %}{{ profile.full_name }}{% else %}Kunal Gadgi{% endif %}" class="nav-avatar">
+                    {% if profile %}{{ profile.full_name }}{% else %}Kunal Gadgi{% endif %}
+                </a>
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse flex-grow-0" id="navMenu">
+                    <ul class="navbar-nav nav-pill-links flex-lg-row">
+                        <li class="nav-item"><a class="nav-link {% if request.path == '/' %}active-link{% endif %}"
+                                href="{% url 'home' %}">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
+                        <li class="nav-item"><a
+                                class="nav-link {% if '/portfolio' in request.path or '/projects' in request.path %}active-link{% endif %}"
+                                href="{% url 'portfolio' %}">Portfolio</a></li>
+                        <li class="nav-item"><a
+                                class="nav-link {% if '/case-studies' in request.path %}active-link{% endif %}"
+                                href="{% url 'case_studies' %}">Case Studies</a></li>
+                    </ul>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-theme-toggle d-none d-lg-inline-flex align-items-center" id="themeToggle">
+                        <i class="bi bi-moon" id="themeIcon"></i>
+                    </button>
+                    <a class="btn btn-lets-talk d-none d-lg-inline-flex align-items-center"
+                        href="{% url 'contact' %}">Let's Talk <i class="bi bi-arrow-right ms-2"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    {% if messages %}
+    <div class="container mt-5 pt-5">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show mt-3" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-section position-relative border-top pt-5 pb-4 overflow-hidden">
+        <div class="footer-gradient-top"></div>
+        <div class="footer-glow"></div>
+        <div class="container position-relative z-10">
+            <div class="row gy-4 mb-5">
+                <div class="col-lg-5">
+                    <a href="{% url 'home' %}" class="text-decoration-none mb-4 d-inline-block">
+                        <h3 class="h2 fw-bold mb-2 footer-name"> {% if profile %}{{ profile.full_name }}{% else %}Kunal
+                            Gadgi{% endif %} </h3>
+                        <div class="footer-underline"></div>
+                    </a>
+                    <p class="text-secondary mb-4" style="max-width: 400px;">
+                        {% if profile %}{{ profile.tagline }}{% else %}Freelance Full Stack Developer specializing in
+                        Python, Django, Shopify, and modern web technologies.{% endif %}
+                    </p>
+                    <div>
+                        <a href="mailto:{% if profile %}{{ profile.email }}{% else %}gadgikunal202@gmail.com{% endif %}"
+                            class="btn btn-outline-primary btn-sm">
+                            <i class="bi bi-envelope me-2"></i> Get in touch
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-2">
+                    <h6 class="fw-bold text-uppercase mb-4" style="letter-spacing: 1px;">Navigation</h6>
+                    <ul class="list-unstyled footer-nav-links">
+                        <li><a href="{% url 'home' %}"><span class="footer-bullet"></span> Home</a></li>
+                        <li><a href="{% url 'about' %}"><span class="footer-bullet"></span> About</a></li>
+                        <li><a href="{% url 'project_list' %}"><span class="footer-bullet"></span> Portfolio</a></li>
+                        <li><a href="{% url 'case_studies' %}"><span class="footer-bullet"></span> Case Studies</a></li>
+                        <li><a href="{% url 'contact' %}"><span class="footer-bullet"></span> Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 col-lg-2">
+                    <h6 class="fw-bold text-uppercase mb-4" style="letter-spacing: 1px;">Services</h6>
+                    <ul class="list-unstyled footer-nav-links">
+                        <li><a href="https://wa.me/917226805665?text=Hi, I'm interested in Web Development services"
+                                target="_blank"><span class="footer-bullet"></span> Web Development</a></li>
+                        <li><a href="https://wa.me/917226805665?text=Hi, I'm interested in Shopify Development services"
+                                target="_blank"><span class="footer-bullet"></span> Shopify Development</a></li>
+                        <li><a href="https://wa.me/917226805665?text=Hi, I'm interested in Custom Applications services"
+                                target="_blank"><span class="footer-bullet"></span> Custom Applications</a></li>
+                        <li><a href="https://wa.me/917226805665?text=Hi, I'm interested in AI/ML Solutions services"
+                                target="_blank"><span class="footer-bullet"></span> AI/ML Solutions</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 col-lg-3">
+                    <h6 class="fw-bold text-uppercase mb-4" style="letter-spacing: 1px;">Social Links</h6>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="https://github.com/Kunalgadgi" target="_blank" class="footer-social-icon"><i
+                                class="bi bi-github"></i></a>
+                        <a href="https://www.linkedin.com/in/kunal-gadgi-025b062a1/" target="_blank"
+                            class="footer-social-icon linkedin"><i class="bi bi-linkedin"></i></a>
+                        <a href="https://wa.me/917226805665" target="_blank" class="footer-social-icon whatsapp"><i
+                                class="bi bi-whatsapp"></i></a>
+                        <a href="" target="_blank" class="footer-social-icon"><i class="bi bi-twitter-x"></i></a>
+                        <a href="https://instagram.com/kunal_gadgi" target="_blank"
+                            class="footer-social-icon instagram"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <div class="pt-4 d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                <p class="text-secondary mb-0 text-center text-md-start">&copy; {% now "Y" %} {% if profile %}{{
+                    profile.full_name }}{% else %}Kunal Gadgi{% endif %}. All rights reserved.</p>
+                <div class="d-flex gap-4">
+                    <a href="#" class="text-secondary text-decoration-none">Privacy Policy</a>
+                    <a href="#" class="text-secondary text-decoration-none">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
 </body>
+
 </html>

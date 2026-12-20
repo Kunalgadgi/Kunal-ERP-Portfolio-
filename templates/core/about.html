@@ -1,279 +1,281 @@
 {% extends "base.html" %}
 {% load static %}
+{% block title %}About | Kunal Gadgi{% endblock %}
+{% block meta_description %}About Kunal Gadgi — Full Stack Developer, Website Developer, AI/ML Learner, and ERPNext Functional & Implementation Consultant with 2+ years of experience.{% endblock %}
 {% block content %}
-<section class="section-padding position-relative overflow-hidden about-hero-section">
-    <div class="cursor-glow" id="cursorGlowAbout"></div>
-    <div class="container position-relative z-10">
-        <div class="row align-items-center gy-5">
-            <div class="col-lg-4 text-center">
-                <div class="about-photo-wrapper position-relative">
-                    <div class="about-photo-bg"></div>
-                    <img src="/static/images/profilephoto.jpg" alt="Kunal Gadgi" class="about-photo-img">
-                </div>
-                {% if profile.resume_file %}
-                <a href="{{ profile.resume_file.url }}" class="btn btn-primary-custom mt-4" download><i class="bi bi-download me-1"></i> Download Resume</a>
-                {% endif %}
-            </div>
-            <div class="col-lg-8">
-                <h1 class="display-4 fw-bold mb-4 premium-gradient-text"> About Me</h1>
-                <div class="about-content text-secondary">
-                    <p class="mb-4">
-                        I am Kunal Gadgi, a passionate Freelance Full Stack Developer based in Ahmedabad, Gujarat. With expertise in <strong>Python, Django, AI/ML, Shopify, and modern web technologies</strong>, I build custom solutions for businesses worldwide.
-                    </p>
-                    <p class="mb-4">
-                        My journey includes developing web applications, e-commerce stores, and AI-powered solutions. I work with clients to create tailored solutions that meet their specific business needs, from simple websites to complex applications.
-                    </p>
-                </div>
-                <div class="d-flex flex-wrap gap-3 mt-4 justify-content-center justify-content-lg-start">
-                    <a href="https://github.com/Kunalgadgi" target="_blank" class="social-pill github"><i class="bi bi-github"></i> GitHub</a>
-                    <a href="https://www.linkedin.com/in/kunal-gadgi-025b062a1/" target="_blank" class="social-pill linkedin"><i class="bi bi-linkedin"></i> LinkedIn</a>
-                    <a href="https://wa.me/917226805665" target="_blank" class="social-pill whatsapp"><i class="bi bi-whatsapp"></i> WhatsApp</a>
-                    <a href="" target="_blank" class="social-pill twitter"><i class="bi bi-twitter-x"></i> X</a>
-                    <a href="https://instagram.com/kunal_gadgi" target="_blank" class="social-pill instagram"><i class="bi bi-instagram"></i> Instagram</a>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="py-5 position-relative overflow-hidden">
+<section class="sig-hero" style="padding-bottom: 64px;">
+    <div class="sig-hero-grid"></div>
     <div class="container position-relative z-10">
         <div class="row justify-content-center">
-            <div class="col-lg-8">
-                <h2 class="display-5 fw-bold mb-5"> Professional <span class="premium-gradient-text">Experience</span></h2>
-                <div class="experience-timeline">
-                    <div class="timeline-item">
-                        <div class="timeline-dot current"></div>
-                        <div class="timeline-date">Dec 2024 - Present</div>
-                        <h3 class="h4 fw-bold">ERPNext Techno-Functional Consultant</h3>
-                        <p class="text-success fw-semibold mb-3">Skydot Infotech, Ahmedabad, India</p>
-                        <p class="text-secondary mb-3">Actively involved in implementation, customization, and handling of live ERPNext projects, ensuring smooth delivery from development to deployment.</p>
-                        <ul class="text-secondary">
-                            <li>CRM, Accounting, Selling, Buying, Manufacturing, Project, Assets, Support modules</li>
-                            <li>Developed and customized modules in ERPNext using Python and Frappe Framework</li>
-                            <li>Created custom scripts and reports as per client requirements</li>
-                            <li>Assisted in data migration and configuration of company setups</li>
-                            <li>Participated in debugging, testing, and deploying ERP features</li>
-                            <li>Collaborated with functional consultants to understand business logic and implement features</li>
-                        </ul>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-dot blue"></div>
-                        <div class="timeline-date">May 2024 - Oct 2024</div>
-                        <h3 class="h4 fw-bold">Python & Django Developer Intern</h3>
-                        <p class="text-primary fw-semibold mb-3">Brahma Technolab, Ahmedabad, India</p>
-                        <p class="text-secondary mb-3">Developed user-friendly GUI registration systems and admin panels using Django framework.</p>
-                        <ul class="text-secondary">
-                            <li>GUI Registration Form with Tkinter - sign in page, registration details, password management</li>
-                            <li>Admin Panel with Dashboard - user authentication, role-based access control, real-time data visualizations</li>
-                            <li>Designed backend for data management and optimized frontend for intuitive user experience</li>
-                            <li>Utilized Django's built-in admin functionalities to simplify content management</li>
-                        </ul>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-dot indigo"></div>
-                        <div class="timeline-date">June 2019 - June 2022</div>
-                        <h3 class="h4 fw-bold">Previous Experience</h3>
-                        <p class="text-info fw-semibold mb-3">Various Roles</p>
-                        <p class="text-secondary">Gained foundational experience in software development and IT support.</p>
-                    </div>
+            <div class="col-lg-9 text-center reveal">
+                <span class="ai-tech-pill lg mb-3 d-inline-block">About Me</span>
+                <h1 class="sig-headline mb-3" style="font-size: clamp(2.2rem, 4.6vw, 3.6rem);">
+                    Kunal <span class="sig-accent">Gadgi</span>
+                </h1>
+                <p class="fs-5 text-secondary mb-3">
+                    Website Developer &bull; Full Stack Developer &bull; AI/ML Learner &bull; ERPNext Functional &amp; Implementation Consultant
+                </p>
+                <p class="text-secondary mb-3 mx-auto" style="max-width: 720px;">
+                    Based in Ahmedabad, Gujarat, I bring <strong>2+ years of professional experience</strong> building web applications, custom business software, ERPNext/Frappe implementations, and AI-integrated solutions for clients worldwide.
+                </p>
+                <p class="text-secondary mb-4 mx-auto" style="max-width: 720px;">
+                    I specialize in turning complex operational workflows into clean, reliable software using <strong>Python, Django, ERPNext, Frappe, JavaScript, React, APIs, and AI/ML</strong>.
+                </p>
+                <div class="d-flex flex-wrap gap-2 justify-content-center mb-3">
+                    <a href="https://github.com/Kunalgadgi" target="_blank" rel="noopener noreferrer" class="ai-contact-pill py-2 px-3 small"><i class="bi bi-github"></i> GitHub</a>
+                    <a href="https://www.linkedin.com/in/kunal-gadgi-025b062a1/" target="_blank" rel="noopener noreferrer" class="ai-contact-pill py-2 px-3 small"><i class="bi bi-linkedin sig-accent"></i> LinkedIn</a>
+                    <a href="https://wa.me/917226805665" target="_blank" rel="noopener noreferrer" class="ai-contact-pill py-2 px-3 small"><i class="bi bi-whatsapp text-success"></i> WhatsApp</a>
+                    <a href="https://instagram.com/kunal_gadgi" target="_blank" rel="noopener noreferrer" class="ai-contact-pill py-2 px-3 small"><i class="bi bi-instagram"></i> Instagram</a>
                 </div>
+                {% if profile and profile.resume_file %}
+                <div class="mt-3">
+                    <a href="{{ profile.resume_file.url }}" class="sig-btn-primary py-2 px-4 small" download>
+                        <i class="bi bi-download"></i> Download Resume
+                    </a>
+                </div>
+                {% endif %}
             </div>
         </div>
     </div>
 </section>
 
-<section class="py-5 position-relative overflow-hidden">
-    <div class="ai-glow" style="top: 30%; left: 10%; animation-delay: 4s;"></div>
-    <div class="ai-glow" style="bottom: 30%; right: 10%; animation-delay: 6s;"></div>
-    <div class="container position-relative z-10">
-        <div class="text-center mb-4">
-            <h2 class="h3 fw-bold"> Technical <span class="premium-gradient-text">Arsenal</span></h2>
-            <p class="text-secondary small">My technical toolkit and expertise.</p>
-        </div>
-        <div class="row g-3">
-            <div class="col-md-4">
-                <div class="skill-card-compact blue">
-                    <div class="skill-card-compact-icon">
-                        <i class="bi bi-server"></i>
-                    </div>
-                    <h3 class="h6 fw-bold mb-3">Full Stack Development</h3>
-                    <p class="text-secondary small mb-3">End-to-end web development using Python, Django, React, and modern frameworks.</p>
-                    <div class="skill-tags-compact">
-                        <span class="skill-tag-compact">Python</span>
-                        <span class="skill-tag-compact">Django</span>
-                        <span class="skill-tag-compact">React</span>
-                        <span class="skill-tag-compact">JavaScript</span>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="skill-card-compact indigo">
-                    <div class="skill-card-compact-icon">
-                        <i class="bi bi-cpu"></i>
-                    </div>
-                    <h3 class="h6 fw-bold mb-3">Technical Consultation</h3>
-                    <p class="text-secondary small mb-3">System architecture design, cybersecurity audits, and server maintenance.</p>
-                    <div class="skill-tags-compact">
-                        <span class="skill-tag-compact">Architecture</span>
-                        <span class="skill-tag-compact">Security</span>
-                        <span class="skill-tag-compact">Optimization</span>
-                        <span class="skill-tag-compact">Consulting</span>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="skill-card-compact green">
-                    <div class="skill-card-compact-icon">
-                        <i class="bi bi-cloud"></i>
-                    </div>
-                    <h3 class="h6 fw-bold mb-3">Cloud & Web</h3>
-                    <p class="text-secondary small mb-3">Cloud deployment, server management, and web application hosting.</p>
-                    <div class="skill-tags-compact">
-                        <span class="skill-tag-compact">Linux Servers</span>
-                        <span class="skill-tag-compact">Nginx</span>
-                        <span class="skill-tag-compact">Deployment</span>
-                        <span class="skill-tag-compact">Hosting</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="py-4">
+<!-- DEVELOPMENT JOURNEY / EXPERIENCE -->
+<section class="section-padding">
     <div class="container">
-        <div class="text-center mb-4">
-            <h2 class="h3 fw-bold"> Personal <span class="premium-gradient-text">Projects</span></h2>
-            <p class="text-secondary small">Showcasing my personal projects and contributions.</p>
+        <div class="mb-5 reveal">
+            <span class="section-label">Journey</span>
+            <h2 class="section-title mt-1 mb-0">Professional Experience</h2>
         </div>
-        <div class="row g-3">
-            <div class="col-md-6">
-                <div class="project-card-compact">
-                    <div class="d-flex align-items-center gap-3 mb-2">
-                        <div class="project-icon-small">
-                            <i class="bi bi-palette"></i>
-                        </div>
-                        <div class="flex-grow-1">
-                            <h3 class="h5 fw-bold mb-1 text-dark">ERPNext UI Themes</h3>
-                            <span class="badge bg-primary text-white">ERPNext · Frappe</span>
-                        </div>
-                    </div>
-                    <p class="text-secondary small mb-2">Design system and theme engine for Frappe/ERPNext Desk with design tokens, six theme presets, and light/dark/auto appearance modes.</p>
-                    <a href="https://github.com/Kunalgadgi/erpnext_ui_theme" target="_blank" class="text-primary small text-decoration-none fw-semibold">View Project →</a>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="project-card-compact">
-                    <div class="d-flex align-items-center gap-3 mb-2">
-                        <div class="project-icon-small">
-                            <i class="bi bi-box-seam"></i>
-                        </div>
-                        <div class="flex-grow-1">
-                            <h3 class="h5 fw-bold mb-1 text-dark">SkyERP</h3>
-                            <span class="badge bg-primary text-white">ERPNext App</span>
-                        </div>
-                    </div>
-                    <p class="text-secondary small mb-2">Whitelabel ERPNext app that hides extra fields for a clean, streamlined user interface. Supports Frappe/ERPNext v16.</p>
-                    <a href="https://github.com/Kunalgadgi/Skyerp" target="_blank" class="text-primary small text-decoration-none fw-semibold">View Project →</a>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="project-card-compact">
-                    <div class="d-flex align-items-center gap-3 mb-2">
-                        <div class="project-icon-small">
-                            <i class="bi bi-fire"></i>
-                        </div>
-                        <div class="flex-grow-1">
-                            <h3 class="h5 fw-bold mb-1 text-dark">Casting Foundry</h3>
-                            <span class="badge bg-primary text-white">ERPNext Module</span>
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="timeline">
+                    <div class="timeline-item reveal">
+                        <div class="bento-card" data-detail-trigger
+                             data-detail-badge="Dec 2024 - Present"
+                             data-detail-title="ERPNext Techno-Functional Consultant"
+                             data-detail-desc="Skydot Infotech, Ahmedabad — Actively leading implementation, customization, and support of live ERPNext projects from development to deployment."
+                             data-detail-features="CRM, Accounting, Selling, Buying, Manufacturing, Project, Assets &amp; Support|Custom modules using Python &amp; Frappe Framework|Custom scripts, print formats &amp; reports|Data migration &amp; company setup|Debugging, testing &amp; live deployment"
+                             data-detail-tech="ERPNext, Frappe, Python, MariaDB, JavaScript">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                                <span class="process-num mb-0">DEC 2024 &ndash; PRESENT</span>
+                                <span class="exp-badge">Current Role</span>
+                            </div>
+                            <h5 class="fw-bold mb-1">ERPNext Techno-Functional Consultant</h5>
+                            <p class="sig-accent small fw-semibold mb-2">Skydot Infotech, Ahmedabad, India</p>
+                            <p class="text-secondary small mb-3">Implementation, customization, and live delivery of ERPNext projects across manufacturing, chemical, food processing, and foundry industries.</p>
+                            <div class="d-flex flex-wrap gap-1">
+                                <span class="ai-tech-pill">ERPNext</span>
+                                <span class="ai-tech-pill">Frappe</span>
+                                <span class="ai-tech-pill">Python</span>
+                                <span class="ai-tech-pill">MariaDB</span>
+                                <span class="ai-tech-pill">JavaScript</span>
+                            </div>
                         </div>
                     </div>
-                    <p class="text-secondary small mb-2">Frappe/ERPNext module for foundry management: production allocation, heat and mould management, material ledger tracking, scrap batch and disposition, QC records.</p>
-                    <a href="https://github.com/Kunalgadgi/casting-foundry" target="_blank" class="text-primary small text-decoration-none fw-semibold">View Project →</a>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="project-card-compact">
-                    <div class="d-flex align-items-center gap-3 mb-2">
-                        <div class="project-icon-small">
-                            <i class="bi bi-ui-checks"></i>
-                        </div>
-                        <div class="flex-grow-1">
-                            <h3 class="h5 fw-bold mb-1 text-dark">GUI Registration System</h3>
-                            <span class="badge bg-primary text-white">Django</span>
-                        </div>
-                    </div>
-                    <p class="text-secondary small mb-2">User-friendly GUI registration system with database integration using Django ORM.</p>
-                    <a href="https://github.com/Kunalgadgi" target="_blank" class="text-primary small text-decoration-none fw-semibold">View Project →</a>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="project-card-compact">
-                    <div class="d-flex align-items-center gap-3 mb-2">
-                        <div class="project-icon-small">
-                            <i class="bi bi-speedometer2"></i>
-                        </div>
-                        <div class="flex-grow-1">
-                            <h3 class="h5 fw-bold mb-1 text-dark">Admin Dashboard</h3>
-                            <span class="badge bg-primary text-white">Django + MySQL</span>
+
+                    <div class="timeline-item reveal">
+                        <div class="bento-card" data-detail-trigger
+                             data-detail-badge="May 2024 - Oct 2024"
+                             data-detail-title="Python &amp; Django Developer Intern"
+                             data-detail-desc="Brahma Technolab, Ahmedabad — Developed GUI registration systems and Django admin dashboards with authentication and data visualization."
+                             data-detail-features="GUI Registration Form with Tkinter &amp; password management|Admin Panel with RBAC &amp; real-time data dashboards|Backend data management &amp; intuitive frontend UX|Django Admin customization"
+                             data-detail-tech="Python, Django, Tkinter, MySQL, HTML/CSS">
+                            <span class="process-num">MAY 2024 &ndash; OCT 2024</span>
+                            <h5 class="fw-bold mb-1">Python &amp; Django Developer Intern</h5>
+                            <p class="sig-accent small fw-semibold mb-2">Brahma Technolab, Ahmedabad, India</p>
+                            <p class="text-secondary small mb-3">Built registration systems and Django admin panels with authentication, role-based access control, and database integrations.</p>
+                            <div class="d-flex flex-wrap gap-1">
+                                <span class="ai-tech-pill">Python</span>
+                                <span class="ai-tech-pill">Django</span>
+                                <span class="ai-tech-pill">MySQL</span>
+                                <span class="ai-tech-pill">HTML/CSS</span>
+                            </div>
                         </div>
                     </div>
-                    <p class="text-secondary small mb-2">Employee Management System with attendance tracking and data visualizations.</p>
-                    <a href="https://github.com/Kunalgadgi" target="_blank" class="text-primary small text-decoration-none fw-semibold">View Project →</a>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="project-card-compact">
-                    <div class="d-flex align-items-center gap-3 mb-2">
-                        <div class="project-icon-small">
-                            <i class="bi bi-cart3"></i>
-                        </div>
-                        <div class="flex-grow-1">
-                            <h3 class="h5 fw-bold mb-1 text-dark">SkyPOS</h3>
-                            <span class="badge bg-primary text-white">POS System</span>
-                        </div>
-                    </div>
-                    <p class="text-secondary small mb-2">Point of Sale system for retail businesses with inventory management and billing.</p>
-                    <a href="https://github.com/Kunalgadgi" target="_blank" class="text-primary small text-decoration-none fw-semibold">View Project →</a>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="project-card-compact">
-                    <div class="d-flex align-items-center gap-3 mb-2">
-                        <div class="project-icon-small">
-                            <i class="bi bi-mortarboard"></i>
-                        </div>
-                        <div class="flex-grow-1">
-                            <h3 class="h5 fw-bold mb-1 text-dark">CBLU Admission Portal</h3>
-                            <span class="badge bg-primary text-white">University Portal</span>
+
+                    <div class="timeline-item reveal">
+                        <div class="bento-card" data-detail-trigger
+                             data-detail-badge="June 2019 - June 2022"
+                             data-detail-title="Foundational Software &amp; IT Roles"
+                             data-detail-desc="Gained hands-on foundational experience in software development, troubleshooting, and IT support workflows."
+                             data-detail-features="Software development fundamentals|Technical troubleshooting &amp; IT support|Process documentation"
+                             data-detail-tech="Python, SQL, Web Technologies">
+                            <span class="process-num">JUNE 2019 &ndash; JUNE 2022</span>
+                            <h5 class="fw-bold mb-1">Previous Experience</h5>
+                            <p class="sig-accent small fw-semibold mb-2">Various Roles</p>
+                            <p class="text-secondary small mb-0">Gained foundational experience in software development, systems troubleshooting, and IT support.</p>
                         </div>
                     </div>
-                    <p class="text-secondary small mb-2">Admission portal for Chaudhary Bansi Lal University with online application system.</p>
-                    <a href="https://github.com/Kunalgadgi" target="_blank" class="text-primary small text-decoration-none fw-semibold">View Project →</a>
+
+                    <div class="timeline-item pb-0 reveal">
+                        <div class="bento-card">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                                <span class="process-num mb-0">ONGOING</span>
+                                <span class="ai-tech-pill">Learning Journey</span>
+                            </div>
+                            <h5 class="fw-bold mb-1">AI &amp; Machine Learning</h5>
+                            <p class="text-secondary small mb-2">Currently learning and experimenting with AI/ML concepts, API integrations, and practical automation alongside my full-stack and ERPNext work.</p>
+                            <div class="d-flex flex-wrap gap-1">
+                                <span class="ai-tech-pill">Python</span>
+                                <span class="ai-tech-pill">AI/ML Fundamentals</span>
+                                <span class="ai-tech-pill">API Integration</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const cursorGlow = document.getElementById('cursorGlowAbout');
-        const aboutSection = document.querySelector('.about-hero-section');
-        
-        if (aboutSection && cursorGlow) {
-            aboutSection.addEventListener('mousemove', function(e) {
-                cursorGlow.style.left = e.clientX + 'px';
-                cursorGlow.style.top = e.clientY + 'px';
-                cursorGlow.style.opacity = '1';
-            });
-            
-            aboutSection.addEventListener('mouseleave', function() {
-                cursorGlow.style.opacity = '0';
-            });
-        }
-    });
-</script>
+<!-- CORE FOCUS PILLARS -->
+<section class="section-padding bg-light-custom">
+    <div class="container">
+        <div class="mb-5 reveal">
+            <span class="section-label">Expertise</span>
+            <h2 class="section-title mt-1 mb-0">Technical Pillars</h2>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-4 reveal">
+                <div class="bento-card">
+                    <div class="bento-icon mb-3"><i class="bi bi-server"></i></div>
+                    <h5 class="fw-bold mb-2">Full Stack &amp; Web Development</h5>
+                    <p class="text-secondary small mb-3">End-to-end web development using Python, Django, React, JavaScript, and REST APIs.</p>
+                    <div class="d-flex flex-wrap gap-1">
+                        <span class="ai-tech-pill">Python</span>
+                        <span class="ai-tech-pill">Django</span>
+                        <span class="ai-tech-pill">React</span>
+                        <span class="ai-tech-pill">JavaScript</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 reveal">
+                <div class="bento-card">
+                    <div class="bento-icon mb-3"><i class="bi bi-diagram-3"></i></div>
+                    <h5 class="fw-bold mb-2">ERPNext Consulting</h5>
+                    <p class="text-secondary small mb-3">Functional mapping, custom Frappe apps, data migration, GST compliance, and live training.</p>
+                    <div class="d-flex flex-wrap gap-1">
+                        <span class="ai-tech-pill">ERPNext</span>
+                        <span class="ai-tech-pill">Frappe</span>
+                        <span class="ai-tech-pill">MariaDB</span>
+                        <span class="ai-tech-pill">APIs</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 reveal">
+                <div class="bento-card">
+                    <div class="bento-icon mb-3"><i class="bi bi-cpu"></i></div>
+                    <h5 class="fw-bold mb-2">AI/ML &amp; Cloud Deployment</h5>
+                    <p class="text-secondary small mb-3">AI/ML learning journey, practical API integrations, Linux servers, Nginx, and hosting.</p>
+                    <div class="d-flex flex-wrap gap-1">
+                        <span class="ai-tech-pill">AI/ML</span>
+                        <span class="ai-tech-pill">Automation</span>
+                        <span class="ai-tech-pill">Linux</span>
+                        <span class="ai-tech-pill">Nginx</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
+<!-- PERSONAL PROJECTS (ALL 7 REAL REPOS) -->
+<section class="section-padding">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5 reveal">
+            <div>
+                <span class="section-label">Open Source &amp; Personal Work</span>
+                <h2 class="section-title mt-1 mb-0">Personal Projects</h2>
+            </div>
+            <a href="https://github.com/Kunalgadgi" target="_blank" rel="noopener noreferrer" class="sig-btn-secondary py-2 px-3 small">
+                GitHub Profile <i class="bi bi-box-arrow-up-right"></i>
+            </a>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-6 col-lg-4 reveal">
+                <div class="bento-card" data-detail-trigger
+                     data-detail-badge="ERPNext &bull; Frappe"
+                     data-detail-title="ERPNext UI Themes"
+                     data-detail-desc="Design system and theme engine for Frappe/ERPNext Desk with design tokens, six theme presets, and light/dark/auto appearance modes."
+                     data-detail-tech="ERPNext, Frappe, CSS, JavaScript"
+                     data-detail-link="https://github.com/Kunalgadgi/erpnext_ui_theme">
+                    <div class="bento-icon mb-3"><i class="bi bi-palette"></i></div>
+                    <h5 class="fw-bold mb-2">ERPNext UI Themes</h5>
+                    <p class="text-secondary small mb-3">Theme engine for Frappe/ERPNext Desk with six presets and light/dark/auto modes.</p>
+                    <a href="https://github.com/Kunalgadgi/erpnext_ui_theme" target="_blank" rel="noopener noreferrer" class="ai-card-link direct-link">GitHub <i class="bi bi-arrow-right ms-1"></i></a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 reveal">
+                <div class="bento-card" data-detail-trigger
+                     data-detail-badge="ERPNext App"
+                     data-detail-title="SkyERP"
+                     data-detail-desc="Whitelabel ERPNext app that hides extra fields for a clean, streamlined user interface. Supports Frappe/ERPNext v16."
+                     data-detail-tech="ERPNext v16, Frappe, Python, JavaScript"
+                     data-detail-link="https://github.com/Kunalgadgi/Skyerp">
+                    <div class="bento-icon mb-3"><i class="bi bi-box-seam"></i></div>
+                    <h5 class="fw-bold mb-2">SkyERP</h5>
+                    <p class="text-secondary small mb-3">Whitelabel ERPNext app hiding extra fields for a clean UI (v16 supported).</p>
+                    <a href="https://github.com/Kunalgadgi/Skyerp" target="_blank" rel="noopener noreferrer" class="ai-card-link direct-link">GitHub <i class="bi bi-arrow-right ms-1"></i></a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 reveal">
+                <div class="bento-card" data-detail-trigger
+                     data-detail-badge="ERPNext Module"
+                     data-detail-title="Casting Foundry"
+                     data-detail-desc="Frappe/ERPNext module for foundry management: production allocation, heat and mould management, material ledger tracking, scrap batch and disposition, QC records."
+                     data-detail-tech="ERPNext, Frappe, Python, MariaDB"
+                     data-detail-link="https://github.com/Kunalgadgi/casting-foundry">
+                    <div class="bento-icon mb-3"><i class="bi bi-fire"></i></div>
+                    <h5 class="fw-bold mb-2">Casting Foundry</h5>
+                    <p class="text-secondary small mb-3">Foundry management module for heat, mould, scrap batch, and QC tracking.</p>
+                    <a href="https://github.com/Kunalgadgi/casting-foundry" target="_blank" rel="noopener noreferrer" class="ai-card-link direct-link">GitHub <i class="bi bi-arrow-right ms-1"></i></a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 reveal">
+                <div class="bento-card" data-detail-trigger
+                     data-detail-badge="Django"
+                     data-detail-title="GUI Registration System"
+                     data-detail-desc="User-friendly GUI registration system with database integration using Django ORM."
+                     data-detail-tech="Python, Django, ORM, Tkinter">
+                    <div class="bento-icon mb-3"><i class="bi bi-ui-checks"></i></div>
+                    <h6 class="fw-bold mb-2">GUI Registration System</h6>
+                    <p class="text-secondary small mb-0">Registration system with database integration using Django ORM.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 reveal">
+                <div class="bento-card" data-detail-trigger
+                     data-detail-badge="Django + MySQL"
+                     data-detail-title="Admin Dashboard"
+                     data-detail-desc="Employee Management System with attendance tracking and data visualizations."
+                     data-detail-tech="Python, Django, MySQL">
+                    <div class="bento-icon mb-3"><i class="bi bi-speedometer2"></i></div>
+                    <h6 class="fw-bold mb-2">Admin Dashboard</h6>
+                    <p class="text-secondary small mb-0">Employee management with attendance tracking and charts.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 reveal">
+                <div class="bento-card" data-detail-trigger
+                     data-detail-badge="POS System"
+                     data-detail-title="SkyPOS"
+                     data-detail-desc="Point of Sale system for retail businesses with inventory management and billing."
+                     data-detail-tech="Python, Frappe, ERPNext, POS">
+                    <div class="bento-icon mb-3"><i class="bi bi-cart3"></i></div>
+                    <h6 class="fw-bold mb-2">SkyPOS</h6>
+                    <p class="text-secondary small mb-0">Retail POS system with inventory management and billing.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 reveal">
+                <div class="bento-card" data-detail-trigger
+                     data-detail-badge="University Portal"
+                     data-detail-title="CBLU Admission Portal"
+                     data-detail-desc="Admission portal for Chaudhary Bansi Lal University with online application system."
+                     data-detail-tech="Python, Django, HTML/CSS, JS">
+                    <div class="bento-icon mb-3"><i class="bi bi-mortarboard"></i></div>
+                    <h6 class="fw-bold mb-2">CBLU Admission Portal</h6>
+                    <p class="text-secondary small mb-0">Online university admission and application portal.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}

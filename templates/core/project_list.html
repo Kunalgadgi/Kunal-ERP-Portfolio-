@@ -1,138 +1,205 @@
 {% extends "base.html" %}
 {% load static %}
+{% block title %}Portfolio | ERPNext Module Projects{% endblock %}
+{% block meta_description %}Interactive portfolio of ERPNext module implementations and customizations: CRM, Accounting, Selling, Buying, Stock, Manufacturing, HR, Projects, and GST.{% endblock %}
 {% block content %}
-<section class="section-padding position-relative page-hero-section">
-    <div class="cursor-glow" id="cursorGlowProjects"></div>
-    <div class="container position-relative z-10">
-        <div class="text-center mb-5">
-            <span class="section-label">My Work</span>
-            <h1 class="fw-bold mb-4 display-5 premium-gradient-text"> Module Projects</h1>
-            <p class="text-secondary mb-4 lead"> ERPNext module implementations and customizations showcasing my expertise. </p>
+<section class="sig-hero" style="padding-bottom: 56px;">
+    <div class="sig-hero-grid"></div>
+    <div class="container position-relative z-10 text-center">
+        <span class="ai-tech-pill lg mb-3 d-inline-block">Interactive Modules</span>
+        <h1 class="sig-headline mb-3" style="font-size: clamp(2.1rem, 4.4vw, 3.4rem);">
+            Module <span class="sig-accent">Projects</span>
+        </h1>
+        <p class="fs-5 text-secondary mx-auto mb-0" style="max-width: 680px;">
+            ERPNext module implementations and customizations. Click any module to view highlights, scope, and technologies.
+        </p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-5">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="crm">CRM</button>
+            <button type="button" class="filter-btn" data-filter="accounting">Accounting</button>
+            <button type="button" class="filter-btn" data-filter="selling">Selling</button>
+            <button type="button" class="filter-btn" data-filter="buying">Buying</button>
+            <button type="button" class="filter-btn" data-filter="stock">Stock</button>
+            <button type="button" class="filter-btn" data-filter="manufacturing">Manufacturing</button>
+            <button type="button" class="filter-btn" data-filter="hr">HR</button>
+            <button type="button" class="filter-btn" data-filter="projects">Projects</button>
+            <button type="button" class="filter-btn" data-filter="gst">GST</button>
         </div>
+
         <div class="row g-4" id="portfolioGrid">
-            <div class="col-md-6 col-lg-4 portfolio-item" data-category="crm">
-                <div class="portfolio-card">
-                    <div class="portfolio-img-wrapper">
-                        <img src="{% static 'images/CRM.png' %}" alt="CRM Module">
+            <div class="col-md-6 col-lg-4 portfolio-item reveal" data-category="crm">
+                <div class="ai-project-card h-100" data-detail-trigger
+                     data-detail-badge="CRM Module"
+                     data-detail-title="CRM Module Customization"
+                     data-detail-desc="Customized ERPNext CRM module streamlining lead capture, opportunity pipelines, and automated follow-ups."
+                     data-detail-features="Lead source &amp; assignment rules|Opportunity pipeline tracking|Automated follow-up reminders|Sales conversion dashboards"
+                     data-detail-tech="ERPNext, Frappe, Python, JavaScript"
+                     data-detail-link="{% url 'case_studies' %}">
+                    <div class="cs-thumb-img">
+                        <img src="{% static 'images/CRM.png' %}" alt="CRM Module" loading="lazy">
+                        <span class="ai-project-badge">CRM</span>
                     </div>
                     <div class="p-4">
-                        <div class="mb-3">
-                            <span class="project-badge">CRM</span>
-                        </div>
-                        <h5 class="fw-bold mb-3">CRM Module Customization</h5>
-                        <p class="text-secondary small mb-0">Customized CRM module with lead management, opportunity tracking, and automated follow-ups.</p>
+                        <h5 class="fw-bold mb-2">CRM Module Customization</h5>
+                        <p class="text-secondary small mb-3">Lead management, opportunity tracking, and automated follow-ups.</p>
+                        <span class="ai-card-link">Explore Module <i class="bi bi-arrow-right ms-1"></i></span>
                     </div>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-4 portfolio-item" data-category="accounting">
-                <div class="portfolio-card">
-                    <div class="portfolio-img-wrapper">
-                        <img src="{% static 'images/accounting.jpg' %}" alt="Accounting Module">
+            <div class="col-md-6 col-lg-4 portfolio-item reveal" data-category="accounting">
+                <div class="ai-project-card h-100" data-detail-trigger
+                     data-detail-badge="Accounting Module"
+                     data-detail-title="Accounting Module Setup"
+                     data-detail-desc="Complete ERPNext accounting implementation with structured Chart of Accounts, taxes, and financial statements."
+                     data-detail-features="Chart of Accounts setup|Tax templates &amp; reconciliation|Receivables &amp; payables workflows|Real-time P&amp;L and Balance Sheet"
+                     data-detail-tech="ERPNext, Frappe, Python, MariaDB"
+                     data-detail-link="{% url 'case_studies' %}">
+                    <div class="cs-thumb-img">
+                        <img src="{% static 'images/accounting.jpg' %}" alt="Accounting Module" loading="lazy">
+                        <span class="ai-project-badge">Accounting</span>
                     </div>
                     <div class="p-4">
-                        <div class="mb-3">
-                            <span class="project-badge">Accounting</span>
-                        </div>
-                        <h5 class="fw-bold mb-3">Accounting Module Setup</h5>
-                        <p class="text-secondary small mb-0">Complete accounting module implementation with chart of accounts, taxes, and financial reporting.</p>
+                        <h5 class="fw-bold mb-2">Accounting Module Setup</h5>
+                        <p class="text-secondary small mb-3">Chart of accounts, tax rules, and financial reporting.</p>
+                        <span class="ai-card-link">Explore Module <i class="bi bi-arrow-right ms-1"></i></span>
                     </div>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-4 portfolio-item" data-category="selling">
-                <div class="portfolio-card">
-                    <div class="portfolio-img-wrapper">
-                        <img src="{% static 'images/selling.jpg' %}" alt="Selling Module">
+            <div class="col-md-6 col-lg-4 portfolio-item reveal" data-category="selling">
+                <div class="ai-project-card h-100" data-detail-trigger
+                     data-detail-badge="Selling Module"
+                     data-detail-title="Selling Module Integration"
+                     data-detail-desc="End-to-end sales workflow setup from quotations and sales orders to delivery notes and customer portal."
+                     data-detail-features="Quotation &amp; print format templates|Sales order approval workflows|Delivery &amp; dispatch tracking|Customer portal access"
+                     data-detail-tech="ERPNext, Frappe, JavaScript, Python"
+                     data-detail-link="{% url 'case_studies' %}">
+                    <div class="cs-thumb-img">
+                        <img src="{% static 'images/selling.jpg' %}" alt="Selling Module" loading="lazy">
+                        <span class="ai-project-badge">Selling</span>
                     </div>
                     <div class="p-4">
-                        <div class="mb-3">
-                            <span class="project-badge">Selling</span>
-                        </div>
-                        <h5 class="fw-bold mb-3">Selling Module Integration</h5>
-                        <p class="text-secondary small mb-0">Sales order management, quotation templates, and customer portal integration.</p>
+                        <h5 class="fw-bold mb-2">Selling Module Integration</h5>
+                        <p class="text-secondary small mb-3">Sales orders, quotation templates, and customer portal integration.</p>
+                        <span class="ai-card-link">Explore Module <i class="bi bi-arrow-right ms-1"></i></span>
                     </div>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-4 portfolio-item" data-category="buying">
-                <div class="portfolio-card">
-                    <div class="portfolio-img-wrapper">
-                        <img src="{% static 'images/buying.jpg' %}" alt="Buying Module">
+            <div class="col-md-6 col-lg-4 portfolio-item reveal" data-category="buying">
+                <div class="ai-project-card h-100" data-detail-trigger
+                     data-detail-badge="Buying Module"
+                     data-detail-title="Buying Module Setup"
+                     data-detail-desc="Automated procurement workflow covering material requests, RFQs, supplier quotations, and purchase orders."
+                     data-detail-features="Material Request to PO flow|Supplier comparison &amp; portal|Purchase receipt &amp; QC checks|Vendor payable automation"
+                     data-detail-tech="ERPNext, Frappe, Python, MariaDB"
+                     data-detail-link="{% url 'case_studies' %}">
+                    <div class="cs-thumb-img">
+                        <img src="{% static 'images/buying.jpg' %}" alt="Buying Module" loading="lazy">
+                        <span class="ai-project-badge">Buying</span>
                     </div>
                     <div class="p-4">
-                        <div class="mb-3">
-                            <span class="project-badge">Buying</span>
-                        </div>
-                        <h5 class="fw-bold mb-3">Buying Module Setup</h5>
-                        <p class="text-secondary small mb-0">Purchase order management, supplier portal, and procurement workflow automation.</p>
+                        <h5 class="fw-bold mb-2">Buying Module Setup</h5>
+                        <p class="text-secondary small mb-3">Purchase orders, supplier portal, and procurement automation.</p>
+                        <span class="ai-card-link">Explore Module <i class="bi bi-arrow-right ms-1"></i></span>
                     </div>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-4 portfolio-item" data-category="stock">
-                <div class="portfolio-card">
-                    <div class="portfolio-img-wrapper">
-                        <img src="{% static 'images/stock.jpg' %}" alt="Stock Module">
+            <div class="col-md-6 col-lg-4 portfolio-item reveal" data-category="stock">
+                <div class="ai-project-card h-100" data-detail-trigger
+                     data-detail-badge="Stock Module"
+                     data-detail-title="Stock Module Implementation"
+                     data-detail-desc="Multi-warehouse inventory control with barcode scanning, batch/serial tracking, and stock reconciliation."
+                     data-detail-features="Multi-warehouse stock ledger|Batch &amp; serial number tracking|Barcode scanning support|Reorder alerts &amp; reconciliation"
+                     data-detail-tech="ERPNext, Frappe, Python, JavaScript"
+                     data-detail-link="{% url 'case_studies' %}">
+                    <div class="cs-thumb-img">
+                        <img src="{% static 'images/stock.jpg' %}" alt="Stock Module" loading="lazy">
+                        <span class="ai-project-badge">Stock</span>
                     </div>
                     <div class="p-4">
-                        <div class="mb-3">
-                            <span class="project-badge">Stock</span>
-                        </div>
-                        <h5 class="fw-bold mb-3">Stock Module Implementation</h5>
-                        <p class="text-secondary small mb-0">Inventory management with barcode scanning, stock reconciliation, and warehouse management.</p>
+                        <h5 class="fw-bold mb-2">Stock Module Implementation</h5>
+                        <p class="text-secondary small mb-3">Inventory control with barcode scanning and warehouse management.</p>
+                        <span class="ai-card-link">Explore Module <i class="bi bi-arrow-right ms-1"></i></span>
                     </div>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-4 portfolio-item" data-category="manufacturing">
-                <div class="portfolio-card">
-                    <div class="portfolio-img-wrapper">
-                        <img src="{% static 'images/manuf.jpg' %}" alt="Manufacturing Module">
+            <div class="col-md-6 col-lg-4 portfolio-item reveal" data-category="manufacturing">
+                <div class="ai-project-card h-100" data-detail-trigger
+                     data-detail-badge="Manufacturing Module"
+                     data-detail-title="Manufacturing Module"
+                     data-detail-desc="Production planning and shop-floor execution using multi-level BOMs, Work Orders, and job cards."
+                     data-detail-features="Multi-level BOM &amp; routing|Production planning tool|Work Orders &amp; job cards|Scrap &amp; costing analysis"
+                     data-detail-tech="ERPNext, Frappe, Python, MariaDB"
+                     data-detail-link="{% url 'case_studies' %}">
+                    <div class="cs-thumb-img">
+                        <img src="{% static 'images/manuf.jpg' %}" alt="Manufacturing Module" loading="lazy">
+                        <span class="ai-project-badge">Manufacturing</span>
                     </div>
                     <div class="p-4">
-                        <div class="mb-3">
-                            <span class="project-badge">Manufacturing</span>
-                        </div>
-                        <h5 class="fw-bold mb-3">Manufacturing Module</h5>
-                        <p class="text-secondary small mb-0">Production planning, bill of materials, and work order management implementation.</p>
+                        <h5 class="fw-bold mb-2">Manufacturing Module</h5>
+                        <p class="text-secondary small mb-3">Production planning, BOMs, and work order management.</p>
+                        <span class="ai-card-link">Explore Module <i class="bi bi-arrow-right ms-1"></i></span>
                     </div>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-4 portfolio-item" data-category="hr">
-                <div class="portfolio-card">
-                    <div class="portfolio-img-wrapper">
-                        <img src="{% static 'images/HRMS.jpg' %}" alt="HR Module">
+            <div class="col-md-6 col-lg-4 portfolio-item reveal" data-category="hr">
+                <div class="ai-project-card h-100" data-detail-trigger
+                     data-detail-badge="HR Module"
+                     data-detail-title="HR Module Customization"
+                     data-detail-desc="Complete HRMS implementation for employee records, attendance, leave management, and payroll processing."
+                     data-detail-features="Employee lifecycle records|Attendance &amp; shift tracking|Leave allocation &amp; approvals|Automated payroll slips"
+                     data-detail-tech="ERPNext, Frappe HR, Python, JavaScript"
+                     data-detail-link="{% url 'case_studies' %}">
+                    <div class="cs-thumb-img">
+                        <img src="{% static 'images/HRMS.jpg' %}" alt="HR Module" loading="lazy">
+                        <span class="ai-project-badge">HR</span>
                     </div>
                     <div class="p-4">
-                        <div class="mb-3">
-                            <span class="project-badge">HR</span>
-                        </div>
-                        <h5 class="fw-bold mb-3">HR Module Customization</h5>
-                        <p class="text-secondary small mb-0">Employee management, payroll processing, and attendance tracking system.</p>
+                        <h5 class="fw-bold mb-2">HR Module Customization</h5>
+                        <p class="text-secondary small mb-3">Employee management, payroll processing, and attendance tracking.</p>
+                        <span class="ai-card-link">Explore Module <i class="bi bi-arrow-right ms-1"></i></span>
                     </div>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-4 portfolio-item" data-category="projects">
-                <div class="portfolio-card">
-                    <div class="portfolio-img-wrapper">
-                        <img src="{% static 'images/fcrm.jpg' %}" alt="Projects Module">
+            <div class="col-md-6 col-lg-4 portfolio-item reveal" data-category="projects">
+                <div class="ai-project-card h-100" data-detail-trigger
+                     data-detail-badge="Projects Module"
+                     data-detail-title="Projects Module Setup"
+                     data-detail-desc="Structured project tracking with task hierarchies, timesheets, milestones, and profitability reporting."
+                     data-detail-features="Task &amp; milestone tracking|Timesheet &amp; billing linkage|Project costing &amp; margins|Client progress visibility"
+                     data-detail-tech="ERPNext, Frappe, Python, JavaScript"
+                     data-detail-link="{% url 'case_studies' %}">
+                    <div class="cs-thumb-img">
+                        <img src="{% static 'images/fcrm.jpg' %}" alt="Projects Module" loading="lazy">
+                        <span class="ai-project-badge">Projects</span>
                     </div>
                     <div class="p-4">
-                        <div class="mb-3">
-                            <span class="project-badge">Projects</span>
-                        </div>
-                        <h5 class="fw-bold mb-3">Projects Module Setup</h5>
-                        <p class="text-secondary small mb-0">Project management with task tracking, time logging, and milestone management.</p>
+                        <h5 class="fw-bold mb-2">Projects Module Setup</h5>
+                        <p class="text-secondary small mb-3">Task tracking, time logging, and milestone management.</p>
+                        <span class="ai-card-link">Explore Module <i class="bi bi-arrow-right ms-1"></i></span>
                     </div>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-4 portfolio-item" data-category="gst">
-                <div class="portfolio-card">
-                    <div class="portfolio-img-wrapper">
-                        <img src="{% static 'images/gst.jpg' %}" alt="GST Module">
+            <div class="col-md-6 col-lg-4 portfolio-item reveal" data-category="gst">
+                <div class="ai-project-card h-100" data-detail-trigger
+                     data-detail-badge="GST Module"
+                     data-detail-title="GST Integration"
+                     data-detail-desc="India GST compliance implementation covering tax automation, e-Invoicing, e-Way bills, and return reporting."
+                     data-detail-features="HSN/SAC &amp; tax automation|e-Invoice &amp; e-Way bill generation|GSTR-1 &amp; GSTR-3B reports|Compliance-ready print formats"
+                     data-detail-tech="ERPNext, India Compliance, Python, APIs"
+                     data-detail-link="{% url 'case_studies' %}">
+                    <div class="cs-thumb-img">
+                        <img src="{% static 'images/gst.jpg' %}" alt="GST Module" loading="lazy">
+                        <span class="ai-project-badge">GST</span>
                     </div>
                     <div class="p-4">
-                        <div class="mb-3">
-                            <span class="project-badge">GST</span>
-                        </div>
-                        <h5 class="fw-bold mb-3">GST Integration</h5>
-                        <p class="text-secondary small mb-0">GST compliance module with tax calculation, e-invoicing, and return filing integration.</p>
+                        <h5 class="fw-bold mb-2">GST Integration</h5>
+                        <p class="text-secondary small mb-3">Tax calculation, e-invoicing, and GST return filing integration.</p>
+                        <span class="ai-card-link">Explore Module <i class="bi bi-arrow-right ms-1"></i></span>
                     </div>
                 </div>
             </div>
@@ -141,22 +208,21 @@
 </section>
 
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const cursorGlow = document.getElementById('cursorGlowProjects');
-        const pageSection = document.querySelector('.page-hero-section');
-        
-        if (pageSection && cursorGlow) {
-            pageSection.addEventListener('mousemove', function(e) {
-                cursorGlow.style.left = e.clientX + 'px';
-                cursorGlow.style.top = e.clientY + 'px';
-                cursorGlow.style.opacity = '1';
-            });
-            
-            pageSection.addEventListener('mouseleave', function() {
-                cursorGlow.style.opacity = '0';
-            });
-        }
-    });
-</script>
+document.addEventListener('DOMContentLoaded', function () {
+    const buttons = document.querySelectorAll('.filter-btn[data-filter]');
+    const items = document.querySelectorAll('.portfolio-item[data-category]');
 
+    buttons.forEach(btn => {
+        btn.addEventListener('click', function () {
+            const filter = this.getAttribute('data-filter');
+            buttons.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            items.forEach(item => {
+                const cat = item.getAttribute('data-category');
+                item.style.display = (filter === 'all' || cat === filter) ? '' : 'none';
+            });
+        });
+    });
+});
+</script>
 {% endblock %}

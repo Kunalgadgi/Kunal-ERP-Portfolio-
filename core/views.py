@@ -2,13 +2,14 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
 from django.core.mail import send_mail
 from django.conf import settings
-from django.http import HttpResponse
+from django.http import HttpResponse, Http404
 
 from .models import (
     Profile, SkillCategory, Certification, Project,
     WorkExperience, Testimonial, BlogPost
 )
 from .forms import ContactForm
+from .case_studies_data import CASE_STUDIES, CASE_STUDIES_BY_SLUG
 
 
 def get_profile():
@@ -27,6 +28,7 @@ def home(request):
         'profile': profile,
         'skill_categories': skill_categories,
         'featured_projects': featured_projects,
+        'case_studies': CASE_STUDIES[:6],
         'certifications': certifications,
         'testimonials': testimonials,
         'experiences': experiences,
@@ -80,8 +82,30 @@ def portfolio(request):
 
 def case_studies(request):
     profile = get_profile()
-    context = {'profile': profile}
+    context = {
+        'profile': profile,
+        'case_studies': CASE_STUDIES,
+    }
     return render(request, 'core/case_studies.html', context)
+
+
+def case_study_detail(request, slug):
+    profile = get_profile()
+    study = CASE_STUDIES_BY_SLUG.get(slug)
+    if not study:
+        raise Http404("Case study not found")
+
+    idx = CASE_STUDIES.index(study)
+    prev_study = CASE_STUDIES[idx - 1] if idx > 0 else None
+    next_study = CASE_STUDIES[idx + 1] if idx < len(CASE_STUDIES) - 1 else None
+
+    context = {
+        'profile': profile,
+        'study': study,
+        'prev_study': prev_study,
+        'next_study': next_study,
+    }
+    return render(request, 'core/case_study_detail.html', context)
 
 
 def contact(request):
