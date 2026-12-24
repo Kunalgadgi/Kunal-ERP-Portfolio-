@@ -1,7 +1,14 @@
 document.addEventListener('DOMContentLoaded', function () {
-    // Dark/Light mode toggle
+    // Device & motion capability flags
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isMobile = window.matchMedia('(max-width: 767px)').matches;
+    const hasHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    // Dark/Light mode toggle (desktop + mobile)
     const themeToggle = document.getElementById('themeToggle');
     const themeIcon = document.getElementById('themeIcon');
+    const themeToggleMobile = document.getElementById('themeToggleMobile');
+    const themeIconMobile = document.getElementById('themeIconMobile');
     const body = document.body;
 
     // Check for saved theme preference, otherwise detect system theme
@@ -12,21 +19,21 @@ document.addEventListener('DOMContentLoaded', function () {
     body.setAttribute('data-theme', initialTheme);
     updateThemeIcon(initialTheme);
 
-    if (themeToggle) {
-        themeToggle.addEventListener('click', function () {
-            const currentTheme = body.getAttribute('data-theme');
-            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+    const toggleTheme = function () {
+        const currentTheme = body.getAttribute('data-theme');
+        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+        body.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        updateThemeIcon(newTheme);
+    };
 
-            body.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
-            updateThemeIcon(newTheme);
-        });
-    }
+    if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
+    if (themeToggleMobile) themeToggleMobile.addEventListener('click', toggleTheme);
 
     function updateThemeIcon(theme) {
-        if (themeIcon) {
-            themeIcon.className = theme === 'light' ? 'bi bi-moon' : 'bi bi-sun';
-        }
+        const cls = theme === 'light' ? 'bi bi-moon' : 'bi bi-sun';
+        if (themeIcon) themeIcon.className = cls;
+        if (themeIconMobile) themeIconMobile.className = cls;
     }
 
     // Smooth scroll for in-page anchors
@@ -47,45 +54,80 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // Navbar auto-hide on scroll
+    // Navbar auto-hide on scroll (passive + null-safe for smooth mobile scrolling)
     const navbar = document.querySelector('.custom-navbar');
     let lastScrollTop = 0;
     let scrollTimeout;
 
-    window.addEventListener('scroll', function () {
-        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    if (navbar) {
+        window.addEventListener('scroll', function () {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
 
-        // Clear previous timeout
-        clearTimeout(scrollTimeout);
+            clearTimeout(scrollTimeout);
 
-        // Hide navbar when scrolling down, show when scrolling up
-        if (scrollTop > lastScrollTop && scrollTop > 100) {
-            // Scrolling down
-            navbar.classList.add('nav-hidden');
-            navbar.classList.remove('nav-visible');
-        } else {
-            // Scrolling up or at top
-            navbar.classList.remove('nav-hidden');
-            navbar.classList.add('nav-visible');
-        }
-
-        // Add shadow when scrolled
-        if (scrollTop > 30) {
-            navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.25)';
-        } else {
-            navbar.style.boxShadow = 'none';
-        }
-
-        lastScrollTop = scrollTop;
-
-        // Reset to visible after scrolling stops
-        scrollTimeout = setTimeout(() => {
-            if (scrollTop > 0) {
+            if (scrollTop > lastScrollTop && scrollTop > 100) {
+                navbar.classList.add('nav-hidden');
+                navbar.classList.remove('nav-visible');
+            } else {
                 navbar.classList.remove('nav-hidden');
                 navbar.classList.add('nav-visible');
             }
-        }, 1500);
+
+            if (scrollTop > 30) {
+                navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.25)';
+            } else {
+                navbar.style.boxShadow = 'none';
+            }
+
+            lastScrollTop = Math.max(0, scrollTop);
+
+            scrollTimeout = setTimeout(() => {
+                if (scrollTop > 0) {
+                    navbar.classList.remove('nav-hidden');
+                    navbar.classList.add('nav-visible');
+                }
+            }, 1500);
+        }, { passive: true });
+    }
+
+    // Close mobile navbar menu cleanly when tapping outside
+    const navMenu = document.getElementById('navMenu');
+    document.addEventListener('click', (e) => {
+        if (navMenu && navMenu.classList.contains('show') && !e.target.closest('.custom-navbar')) {
+            bootstrap.Collapse.getOrCreateInstance(navMenu).hide();
+        }
     });
+
+    // Global smart scroll reveal for all .reveal elements across every page
+    const revealEls = Array.from(document.querySelectorAll('.reveal'));
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+    } else if (revealEls.length) {
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: isMobile ? 0.05 : 0.12,
+            rootMargin: isMobile ? '0px 0px -24px 0px' : '0px 0px -48px 0px',
+        });
+        revealEls.forEach((el) => revealObserver.observe(el));
+
+        // Safety net: ensure elements already in viewport on load show immediately
+        requestAnimationFrame(() => {
+            const vh = window.innerHeight || document.documentElement.clientHeight;
+            revealEls.forEach((el) => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < vh * 0.95) {
+                    el.classList.add('is-visible');
+                    revealObserver.unobserve(el);
+                }
+            });
+        });
+    }
 
     // Animate skill progress bars when visible
     const bars = document.querySelectorAll('.progress-bar[data-width]');
@@ -134,42 +176,76 @@ document.addEventListener('DOMContentLoaded', function () {
             introName.innerHTML = text.split('').map((ch) =>
                 ch === ' ' ? '<span class="intro-letter">&nbsp;</span>' : `<span class="intro-letter">${ch}</span>`
             ).join('');
+            const letterDelay = isMobile ? 55 : 75;
             introName.querySelectorAll('.intro-letter').forEach((span, idx) => {
-                setTimeout(() => span.classList.add('is-visible'), 250 + idx * 85);
+                setTimeout(() => span.classList.add('is-visible'), (prefersReducedMotion ? 0 : 180) + idx * letterDelay);
             });
         }
 
-        requestAnimationFrame(() => introOverlay.classList.add('is-animating'));
+        if (prefersReducedMotion) {
+            sessionStorage.setItem('portfolioIntroSeen', '1');
+            introOverlay.style.display = 'none';
+            unlockScroll();
+        } else {
+            requestAnimationFrame(() => introOverlay.classList.add('is-animating'));
 
-        const duration = 5200;
-        const start = performance.now();
-        const step = (now) => {
-            const elapsed = now - start;
-            const pct = Math.min(100, Math.max(1, Math.round((elapsed / duration) * 100)));
-            if (introBar) introBar.style.width = pct + '%';
-            if (introPercent) introPercent.textContent = pct + '%';
+            const duration = isMobile ? 2100 : 3200;
+            const start = performance.now();
+            const step = (now) => {
+                const elapsed = now - start;
+                const pct = Math.min(100, Math.max(1, Math.round((elapsed / duration) * 100)));
+                if (introBar) introBar.style.width = pct + '%';
+                if (introPercent) introPercent.textContent = pct + '%';
 
-            if (pct < 100) {
-                requestAnimationFrame(step);
-            } else {
-                sessionStorage.setItem('portfolioIntroSeen', '1');
-                setTimeout(() => {
-                    introOverlay.classList.add('is-done');
+                if (pct < 100) {
+                    requestAnimationFrame(step);
+                } else {
+                    sessionStorage.setItem('portfolioIntroSeen', '1');
                     setTimeout(() => {
-                        introOverlay.style.display = 'none';
-                        unlockScroll();
-                    }, 600);
-                }, 200);
-            }
-        };
-        requestAnimationFrame(step);
+                        introOverlay.classList.add('is-done');
+                        setTimeout(() => {
+                            introOverlay.style.display = 'none';
+                            unlockScroll();
+                        }, 550);
+                    }, 160);
+                }
+            };
+            requestAnimationFrame(step);
+        }
     }
 
-    // Reusable 2.2s "Kunal Gadgi" letter-by-letter page transition (refresh & internal navigation)
+    // Reusable page transition (refresh & internal navigation) with scroll hard-lock
     const ptOverlay = document.getElementById('pageTransitionOverlay');
     const ptName = document.getElementById('pageTransitionName');
+    const ptBlockScrollEvent = (e) => e.preventDefault();
+    const ptBlockScrollKeys = (e) => {
+        if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) {
+            e.preventDefault();
+        }
+    };
+    const lockPtScroll = () => {
+        document.documentElement.classList.add('intro-locked');
+        document.body.classList.add('intro-locked');
+        window.addEventListener('wheel', ptBlockScrollEvent, { passive: false });
+        window.addEventListener('touchmove', ptBlockScrollEvent, { passive: false });
+        window.addEventListener('keydown', ptBlockScrollKeys, { passive: false });
+    };
+    const unlockPtScroll = () => {
+        document.documentElement.classList.remove('intro-locked');
+        document.body.classList.remove('intro-locked');
+        window.removeEventListener('wheel', ptBlockScrollEvent);
+        window.removeEventListener('touchmove', ptBlockScrollEvent);
+        window.removeEventListener('keydown', ptBlockScrollKeys);
+    };
+
     const runPageTransition = () => {
         if (!ptOverlay || !sessionStorage.getItem('portfolioIntroSeen')) return;
+        if (prefersReducedMotion) {
+            ptOverlay.style.display = 'none';
+            unlockPtScroll();
+            return;
+        }
+        lockPtScroll();
         ptOverlay.style.display = 'flex';
         ptOverlay.classList.remove('is-hidden', 'is-animating');
 
@@ -178,17 +254,23 @@ document.addEventListener('DOMContentLoaded', function () {
             ptName.innerHTML = text.split('').map((ch) =>
                 ch === ' ' ? '<span class="pt-letter">&nbsp;</span>' : `<span class="pt-letter">${ch}</span>`
             ).join('');
+            const ptDelay = isMobile ? 35 : 48;
             ptName.querySelectorAll('.pt-letter').forEach((span, idx) => {
-                setTimeout(() => span.classList.add('is-visible'), 120 + idx * 85);
+                setTimeout(() => span.classList.add('is-visible'), 60 + idx * ptDelay);
             });
         }
 
-        requestAnimationFrame(() => ptOverlay.classList.add('is-animating'));
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => ptOverlay.classList.add('is-animating'));
+        });
 
         setTimeout(() => {
             ptOverlay.classList.add('is-hidden');
-            setTimeout(() => { ptOverlay.style.display = 'none'; }, 550);
-        }, 1750);
+            setTimeout(() => {
+                ptOverlay.style.display = 'none';
+                unlockPtScroll();
+            }, 480);
+        }, isMobile ? 1050 : 1400);
     };
 
     if (ptOverlay && sessionStorage.getItem('portfolioIntroSeen')) {
@@ -202,8 +284,8 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    // Magnetic buttons on desktop
-    if (window.matchMedia('(pointer: fine)').matches) {
+    // Magnetic buttons on hover-capable desktop devices only
+    if (hasHover && !prefersReducedMotion) {
         document.querySelectorAll('.btn-magnetic').forEach((btn) => {
             btn.addEventListener('mousemove', (e) => {
                 const rect = btn.getBoundingClientRect();
@@ -219,7 +301,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Custom desktop cursor
     const cursor = document.getElementById('customCursor');
-    if (cursor && window.matchMedia('(pointer: fine)').matches) {
+    if (cursor && hasHover && !prefersReducedMotion) {
         document.addEventListener('mousemove', (e) => {
             cursor.style.left = e.clientX + 'px';
             cursor.style.top = e.clientY + 'px';
@@ -228,7 +310,7 @@ document.addEventListener('DOMContentLoaded', function () {
         document.addEventListener('mouseleave', () => {
             cursor.style.opacity = '0';
         });
-        document.querySelectorAll('a, button, .ai-project-card, .bento-card, .filter-btn').forEach((el) => {
+        document.querySelectorAll('a, button, .ai-project-card, .bento-card, .pp-card, .cs-poster-card, .cs-spot-pill, .filter-btn').forEach((el) => {
             el.addEventListener('mouseenter', () => cursor.classList.add('is-active'));
             el.addEventListener('mouseleave', () => cursor.classList.remove('is-active'));
         });
@@ -305,6 +387,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const featuresRaw = el.getAttribute('data-detail-features') || '';
         const techRaw = el.getAttribute('data-detail-tech') || '';
         const link = el.getAttribute('data-detail-link') || '';
+        const linkLabel = el.getAttribute('data-detail-link-label') || '';
 
         drawerBadge.textContent = badge;
         drawerTitle.textContent = title;
@@ -327,7 +410,18 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         if (link) {
+            const isExternal = /^https?:\/\//i.test(link);
+            const label = linkLabel || (isExternal && link.includes('github.com') ? 'View on GitHub' : 'View Full Case Study');
+            const icon = label.toLowerCase().includes('github') ? 'bi-github' : 'bi-box-arrow-up-right';
             drawerCaseStudyLink.setAttribute('href', link);
+            if (isExternal) {
+                drawerCaseStudyLink.setAttribute('target', '_blank');
+                drawerCaseStudyLink.setAttribute('rel', 'noopener noreferrer');
+            } else {
+                drawerCaseStudyLink.removeAttribute('target');
+                drawerCaseStudyLink.removeAttribute('rel');
+            }
+            drawerCaseStudyLink.innerHTML = `${label} <i class="bi ${icon}"></i>`;
             drawerCaseStudyLink.style.display = 'inline-flex';
         } else {
             drawerCaseStudyLink.style.display = 'none';
@@ -347,6 +441,17 @@ document.addEventListener('DOMContentLoaded', function () {
             openDrawer(trigger);
         }
     });
+
+    // Cursor-tracked radial spotlight for Personal Project bento cards (desktop hover only)
+    if (hasHover && !prefersReducedMotion) {
+        document.querySelectorAll('.pp-card').forEach((card) => {
+            card.addEventListener('pointermove', (e) => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+            });
+        });
+    }
 
     if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
     if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeDrawer);

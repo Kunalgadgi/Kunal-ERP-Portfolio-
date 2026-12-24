@@ -29,30 +29,41 @@
             <button type="button" class="filter-btn" data-filter="logistics">Logistics</button>
         </div>
 
-        <div class="row g-4" id="caseStudyGrid">
+        <div class="cs-poster-grid" id="caseStudyGrid">
             {% for study in case_studies %}
-            <div class="col-md-6 case-study-item reveal" data-category="{{ study.badge|lower }}">
-                <a href="{% url 'case_study_detail' study.slug %}" class="text-decoration-none d-block h-100">
-                    <div class="ai-project-card h-100">
-                        <div class="cs-thumb-img">
-                            <img src="{% static study.image %}" alt="{{ study.title }}" loading="lazy">
-                            <span class="ai-project-badge">{{ study.badge }}</span>
-                        </div>
-                        <div class="p-4 d-flex flex-column">
-                            <h5 class="fw-bold mb-2">{{ study.title }}</h5>
-                            <p class="text-secondary small mb-3 flex-grow-1">{{ study.summary|truncatewords:22 }}</p>
-                            <div class="d-flex flex-wrap gap-1 mb-3">
-                                {% for tech in study.tech_stack|slice:":4" %}
-                                <span class="ai-tech-pill">{{ tech }}</span>
-                                {% endfor %}
-                            </div>
-                            <span class="ai-card-link">
-                                View Case Study <i class="bi bi-arrow-right ms-1"></i>
+            <a href="{% url 'case_study_detail' study.slug %}"
+               class="case-study-item cs-poster-card"
+               data-category="{{ study.badge|lower }}"
+               style="--cs-hue: {% cycle '#38bdf8' '#10b981' '#818cf8' '#f59e0b' '#ec4899' '#22d3ee' '#a78bfa' '#f97316' '#06b6d4' %}; --cs-delay: {{ forloop.counter0 }}00ms;">
+                <img src="{% static study.image %}" alt="{{ study.title }}" class="cs-poster-img" loading="lazy">
+                <div class="cs-poster-scrim" aria-hidden="true"></div>
+                <div class="cs-poster-shine" aria-hidden="true"></div>
+
+                <div class="cs-poster-top">
+                    <span class="cs-poster-badge">
+                        <span class="cs-poster-dot" aria-hidden="true"></span>
+                        {{ study.badge }}
+                    </span>
+                    <span class="cs-poster-num" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
+                </div>
+
+                <div class="cs-poster-content">
+                    <h3 class="cs-poster-title">{{ study.title }}</h3>
+                    <div class="cs-poster-line" aria-hidden="true"></div>
+                    <div class="cs-poster-reveal">
+                        <p class="cs-poster-summary">{{ study.summary|truncatewords:18 }}</p>
+                        <div class="cs-poster-footer">
+                            <span class="cs-poster-meta">
+                                {% if study.features %}{{ study.features|length }} workflows{% endif %}
+                                {% if study.tech_stack %}&bull; {{ study.tech_stack|length }} tools{% endif %}
+                            </span>
+                            <span class="cs-poster-go" aria-hidden="true">
+                                <i class="bi bi-arrow-up-right"></i>
                             </span>
                         </div>
                     </div>
-                </a>
-            </div>
+                </div>
+            </a>
             {% endfor %}
         </div>
     </div>
@@ -64,7 +75,7 @@
         <span class="section-label">Start a Project</span>
         <h2 class="section-title mt-1 mb-3">Need a Similar ERPNext or Web Solution?</h2>
         <p class="text-secondary mx-auto mb-4" style="max-width: 600px;">
-            Let's discuss your business workflow, custom module, or full-stack web application. Available for freelance projects and ERPNext consulting.
+            Let's discuss your business workflow, custom module, or web application. Available for freelance projects and ERPNext consulting.
         </p>
         <div class="d-flex flex-wrap gap-3 justify-content-center mb-4">
             <a href="mailto:{% if profile %}{{ profile.email }}{% else %}gadgikunal202@gmail.com{% endif %}" class="ai-contact-pill">
@@ -89,17 +100,45 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const buttons = document.querySelectorAll('.filter-btn[data-filter]');
-    const items = document.querySelectorAll('.case-study-item[data-category]');
+    const items = Array.from(document.querySelectorAll('.case-study-item[data-category]'));
 
-    buttons.forEach(btn => {
+    // Staggered scroll-in reveal
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-shown');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    items.forEach((item, idx) => {
+        item.style.setProperty('--cs-delay', `${(idx % 3) * 90}ms`);
+        observer.observe(item);
+    });
+
+    // Smooth animated category filtering
+    buttons.forEach((btn) => {
         btn.addEventListener('click', function () {
             const filter = this.getAttribute('data-filter');
-            buttons.forEach(b => b.classList.remove('active'));
+            buttons.forEach((b) => b.classList.remove('active'));
             this.classList.add('active');
 
-            items.forEach(item => {
+            let visibleIdx = 0;
+            items.forEach((item) => {
                 const cat = item.getAttribute('data-category');
-                item.style.display = (filter === 'all' || cat === filter) ? '' : 'none';
+                const match = filter === 'all' || cat === filter;
+                if (match) {
+                    item.style.display = '';
+                    item.classList.remove('is-shown');
+                    item.style.setProperty('--cs-delay', `${visibleIdx * 70}ms`);
+                    visibleIdx += 1;
+                    void item.offsetWidth;
+                    requestAnimationFrame(() => item.classList.add('is-shown'));
+                } else {
+                    item.style.display = 'none';
+                    item.classList.remove('is-shown');
+                }
             });
         });
     });

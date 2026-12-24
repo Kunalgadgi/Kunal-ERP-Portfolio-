@@ -9,19 +9,16 @@
             <div class="col-lg-7">
                 <div class="ai-badge mb-4">
                     <span class="dot"></span>
-                    Available for Freelance &bull; Full Stack Developer &bull; 2+ Years Experience
+                    Available for Freelance &bull; 2+ Years Experience
                 </div>
                 <h1 class="sig-headline mb-4">
                     I Build Digital Experiences That Solve <span class="sig-accent">Real Problems.</span>
                 </h1>
-                <p class="fs-5 text-secondary mb-3" style="max-width: 600px;">
-                    {% if profile %}{{ profile.full_name }}{% else %}Kunal Gadgi{% endif %} &mdash; independent
-                    developer crafting reliable web applications, custom ERP systems, e-commerce platforms, and
-                    AI-powered business tools.
+                <p class="fs-5 text-secondary mb-3" style="max-width: 620px;">
+                    I provide Freelance Website Development and Application Development services &mdash; creating modern, responsive websites, portfolios, e-commerce sites, and custom web applications for businesses, startups, and individuals.
                 </p>
-                <div class="mb-4 small text-secondary">
-                    <span class="me-2">Specializing in</span>
-                    <span class="sig-rotating-role" id="rotatingRole">Python &amp; Django Backend</span>
+                <div class="mb-4 small text-secondary fw-semibold">
+                    Website Development &nbsp;|&nbsp; Web Application Development &nbsp;|&nbsp; Custom Software Solutions
                 </div>
                 <div class="d-flex flex-wrap gap-3 mb-4">
                     <a href="https://wa.me/917226805665?text=Hi%20Kunal,%20I%20would%20like%20to%20hire%20you%20for%20a%20project." target="_blank" rel="noopener noreferrer" class="sig-btn-primary btn-magnetic">
@@ -51,7 +48,7 @@
                             <div>
                                 <div class="fw-semibold small">{% if profile %}{{ profile.full_name }}{% else %}Kunal
                                     Gadgi{% endif %}</div>
-                                <div class="text-white-50" style="font-size: 0.72rem;">Full Stack &amp; ERPNext
+                                <div class="text-white-50" style="font-size: 0.72rem;">Website &amp; ERPNext
                                     Developer</div>
                             </div>
                             <span class="ai-tech-pill mb-0" style="font-size: 0.7rem;">2+ Yrs</span>
@@ -108,7 +105,7 @@
                 <div class="bento-card d-flex flex-column justify-content-between">
                     <div>
                         <div class="bento-icon mb-3"><i class="bi bi-person-badge"></i></div>
-                        <h4 class="fw-bold mb-3">Full Stack Developer &amp; Independent Partner</h4>
+                        <h4 class="fw-bold mb-3">Website Developer &amp; Independent Partner</h4>
                         <p class="text-secondary mb-0">
                             {% if profile %}{{ profile.about|truncatewords:55 }}{% else %}With 2+ years of professional experience, I help businesses turn operational bottlenecks into clean, scalable software using Python, Django, ERPNext, Frappe, JavaScript, React, APIs, and AI integration.{% endif %}
                         </p>
@@ -165,12 +162,12 @@
             <div class="col-sm-6 col-lg-3 reveal">
                 <div class="bento-card" data-detail-trigger data-detail-badge="Service"
                     data-detail-title="Custom Web Applications"
-                    data-detail-desc="Full-stack web applications and internal business portals built with clean backend architecture and responsive UIs."
+                    data-detail-desc="Web applications and internal business portals built with clean backend architecture and responsive UIs."
                     data-detail-features="Authentication &amp; role management|RESTful API architecture|Relational database design|Admin dashboards &amp; reporting"
                     data-detail-tech="Python, Django, React, JavaScript, SQL">
                     <div class="bento-icon mb-3"><i class="bi bi-window-stack"></i></div>
                     <h6 class="fw-bold mb-2">Custom Web Applications</h6>
-                    <p class="text-secondary small mb-0">Full-stack apps built with Django, React, and modern databases.
+                    <p class="text-secondary small mb-0">Web apps built with Django, React, and modern databases.
                     </p>
                 </div>
             </div>
@@ -218,8 +215,7 @@
                     {% for skill in category.skills.all %}
                     <div class="skill-item">
                         <div class="skill-name">
-                            <span><i class="bi {{ skill.icon_class|default:'bi-check-circle' }} me-2"></i>{{ skill.name
-                                }}</span>
+                            <span><i class="bi {{ skill.icon_class|default:'bi-check-circle' }} me-2"></i>{{ skill.name }}</span>
                             <span>{{ skill.proficiency }}%</span>
                         </div>
                         <div class="progress">
@@ -276,6 +272,38 @@
         {% endif %}
     </div>
 </section>
+
+<!-- CASE STUDIES -->
+{% if case_studies %}
+<section class="section-padding" id="case-studies">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5 reveal">
+            <div>
+                <span class="section-label">Selected Work</span>
+                <h2 class="section-title mt-1 mb-0">Case Studies</h2>
+            </div>
+            <a href="{% url 'case_studies' %}" class="sig-btn-secondary py-2 px-3 small">
+                View All <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+        <div class="cs-spotlight-stage reveal">
+            <div class="cs-spotlight-aura" aria-hidden="true"></div>
+            <div class="cs-spotlight-cloud">
+                {% for study in case_studies %}
+                <a href="{% url 'case_study_detail' study.slug %}"
+                   class="cs-spot-pill"
+                   style="--i: {{ forloop.counter0 }};">
+                    <span class="cs-spot-num">{{ forloop.counter|stringformat:"02d" }}</span>
+                    <span class="cs-spot-name">{{ study.title }}</span>
+                    <i class="bi bi-arrow-up-right cs-spot-icon" aria-hidden="true"></i>
+                </a>
+                {% endfor %}
+            </div>
+            <p class="cs-spotlight-hint mb-0 mt-4">Hover to spotlight &bull; Click any project to open the full brief</p>
+        </div>
+    </div>
+</section>
+{% endif %}
 
 <!-- HOW I WORK (PROCESS) -->
 <section class="section-padding bg-light-custom" id="process">
@@ -343,11 +371,9 @@
                     {% for exp in experiences %}
                     <div class="timeline-item">
                         <h5 class="fw-bold mb-1">{{ exp.role }}</h5>
-                        <p class="mb-1 fw-semibold exp-company">{{ exp.company }}{% if exp.location %} &bull; {{
-                            exp.location }}{% endif %}</p>
+                        <p class="mb-1 fw-semibold exp-company">{{ exp.company }}{% if exp.location %} &bull; {{ exp.location }}{% endif %}</p>
                         <p class="small text-secondary mb-2">
-                            {{ exp.start_date|date:"M Y" }} &ndash; {% if exp.is_current %}Present{% elif exp.end_date
-                            %}{{ exp.end_date|date:"M Y" }}{% endif %}
+                            {{ exp.start_date|date:"M Y" }} &ndash; {% if exp.is_current %}Present{% elif exp.end_date %}{{ exp.end_date|date:"M Y" }}{% endif %}
                         </p>
                         <p class="text-secondary mb-0">{{ exp.description }}</p>
                     </div>
@@ -388,8 +414,7 @@
                         {% endif %}
                         <div>
                             <h6 class="mb-0 fw-bold">{{ t.client_name }}</h6>
-                            <small class="text-secondary">{{ t.client_designation }}{% if t.client_company %}, {{
-                                t.client_company }}{% endif %}</small>
+                            <small class="text-secondary">{{ t.client_designation }}{% if t.client_company %}, {{ t.client_company }}{% endif %}</small>
                         </div>
                     </div>
                 </div>

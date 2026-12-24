@@ -6,7 +6,7 @@ from django.http import HttpResponse, Http404
 
 from .models import (
     Profile, SkillCategory, Certification, Project,
-    WorkExperience, Testimonial, BlogPost
+    WorkExperience, Testimonial, ContactMessage
 )
 from .forms import ContactForm
 from .case_studies_data import CASE_STUDIES, CASE_STUDIES_BY_SLUG
@@ -46,7 +46,7 @@ def home(request):
         'profile': profile,
         'skill_categories': skill_categories,
         'featured_projects': featured_projects,
-        'case_studies': CASE_STUDIES[:6],
+        'case_studies': CASE_STUDIES,
         'certifications': certifications,
         'testimonials': testimonials,
         'experiences': experiences,
@@ -77,34 +77,22 @@ def about(request):
     return render(request, 'core/about.html', context)
 
 
+def _render_portfolio(request):
+    profile = get_profile()
+    context = {
+        'profile': profile,
+        'projects': [],
+        'project_types': [],
+    }
+    return render(request, 'core/project_list.html', context)
+
+
 def project_list(request):
-    import traceback
-    try:
-        context = {
-            'profile': None,
-            'projects': [],
-            'project_types': [],
-        }
-        return render(request, 'core/project_list.html', context)
-    except Exception as e:
-        print(f"Error in project_list: {e}")
-        traceback.print_exc()
-        return HttpResponse(f"Error: {str(e)}")
+    return _render_portfolio(request)
 
 
 def portfolio(request):
-    import traceback
-    try:
-        context = {
-            'profile': None,
-            'projects': [],
-            'project_types': [],
-        }
-        return render(request, 'core/project_list.html', context)
-    except Exception as e:
-        print(f"Error in portfolio: {e}")
-        traceback.print_exc()
-        return HttpResponse(f"Error: {str(e)}")
+    return _render_portfolio(request)
 
 
 def case_studies(request):
@@ -140,28 +128,39 @@ def contact(request):
     if request.method == 'POST':
         form = ContactForm(request.POST)
         if form.is_valid():
-            # Get form data without saving to database
             name = form.cleaned_data['name']
             email = form.cleaned_data['email']
             subject = form.cleaned_data['subject']
             message = form.cleaned_data['message']
 
-            # Send email notification
+            # Persist inquiry so messages are never lost even if SMTP is unconfigured
             try:
-                send_mail(
-                    subject=f"New Portfolio Contact: {subject}",
-                    message=(
-                        f"Name: {name}\n"
-                        f"Email: {email}\n\n"
-                        f"{message}"
-                    ),
-                    from_email=settings.DEFAULT_FROM_EMAIL or email,
-                    recipient_list=[settings.CONTACT_RECEIVER_EMAIL],
-                    fail_silently=False,
+                ContactMessage.objects.create(
+                    name=name,
+                    email=email,
+                    subject=subject,
+                    message=message,
                 )
-            except Exception as e:
-                messages.error(request, f"Failed to send message: {str(e)}")
-                return redirect('contact')
+            except Exception:
+                pass
+
+            receiver = getattr(settings, 'CONTACT_RECEIVER_EMAIL', '') or (profile.email if profile else '')
+            if receiver:
+                try:
+                    send_mail(
+                        subject=f"New Portfolio Contact: {subject}",
+                        message=(
+                            f"Name: {name}\n"
+                            f"Email: {email}\n\n"
+                            f"{message}"
+                        ),
+                        from_email=settings.DEFAULT_FROM_EMAIL or email,
+                        recipient_list=[receiver],
+                        fail_silently=False,
+                    )
+                except Exception:
+                    messages.success(request, "Thanks for reaching out! Your message has been saved and I'll get back to you soon.")
+                    return redirect('contact')
 
             messages.success(request, "Thanks for reaching out! I'll get back to you soon.")
             return redirect('contact')
@@ -170,10 +169,3 @@ def contact(request):
 
     context = {'profile': profile, 'form': form}
     return render(request, 'core/contact.html', context)
-
-
-def blog(request):
-    profile = get_profile()
-    blog_posts = BlogPost.objects.filter(published=True).order_by('-created_at') if BlogPost.objects.exists() else []
-    context = {'profile': profile, 'blog_posts': blog_posts}
-    return render(request, 'core/blog.html', context)

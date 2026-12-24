@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 {% block title %}About | Kunal Gadgi{% endblock %}
-{% block meta_description %}About Kunal Gadgi — Full Stack Developer, Website Developer, AI/ML Learner, and ERPNext Functional & Implementation Consultant with 2+ years of experience.{% endblock %}
+{% block meta_description %}About Kunal Gadgi — Website Developer, AI/ML Learner, and ERPNext Functional & Implementation Consultant with 2+ years of experience.{% endblock %}
 {% block content %}
 <section class="sig-hero" style="padding-bottom: 64px;">
     <div class="sig-hero-grid"></div>
@@ -13,7 +13,7 @@
                     Kunal <span class="sig-accent">Gadgi</span>
                 </h1>
                 <p class="fs-5 text-secondary mb-3">
-                    Website Developer &bull; Full Stack Developer &bull; AI/ML Learner &bull; ERPNext Functional &amp; Implementation Consultant
+                    Website Developer &bull; AI/ML Learner &bull; ERPNext Functional &amp; Implementation Consultant
                 </p>
                 <p class="text-secondary mb-3 mx-auto" style="max-width: 720px;">
                     Based in Ahmedabad, Gujarat, I bring <strong>2+ years of professional experience</strong> building web applications, custom business software, ERPNext/Frappe implementations, and AI-integrated solutions for clients worldwide.
@@ -114,7 +114,7 @@
                                 <span class="ai-tech-pill">Learning Journey</span>
                             </div>
                             <h5 class="fw-bold mb-1">AI &amp; Machine Learning</h5>
-                            <p class="text-secondary small mb-2">Currently learning and experimenting with AI/ML concepts, API integrations, and practical automation alongside my full-stack and ERPNext work.</p>
+                            <p class="text-secondary small mb-2">Currently learning and experimenting with AI/ML concepts, API integrations, and practical automation alongside my web development and ERPNext work.</p>
                             <div class="d-flex flex-wrap gap-1">
                                 <span class="ai-tech-pill">Python</span>
                                 <span class="ai-tech-pill">AI/ML Fundamentals</span>
@@ -139,7 +139,7 @@
             <div class="col-md-4 reveal">
                 <div class="bento-card">
                     <div class="bento-icon mb-3"><i class="bi bi-server"></i></div>
-                    <h5 class="fw-bold mb-2">Full Stack &amp; Web Development</h5>
+                    <h5 class="fw-bold mb-2">Web Development</h5>
                     <p class="text-secondary small mb-3">End-to-end web development using Python, Django, React, JavaScript, and REST APIs.</p>
                     <div class="d-flex flex-wrap gap-1">
                         <span class="ai-tech-pill">Python</span>
@@ -179,7 +179,7 @@
     </div>
 </section>
 
-<!-- PERSONAL PROJECTS (ALL 7 REAL REPOS) -->
+<!-- PERSONAL PROJECTS -->
 <section class="section-padding">
     <div class="container">
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5 reveal">
@@ -191,89 +191,168 @@
                 GitHub Profile <i class="bi bi-box-arrow-up-right"></i>
             </a>
         </div>
-        <div class="row g-3">
-            <div class="col-md-6 col-lg-4 reveal">
-                <div class="bento-card" data-detail-trigger
+        <div class="pp-bento-grid">
+            <div class="pp-span-7 reveal">
+                <article class="pp-card" style="--pp-accent: #38bdf8; --pp-accent-2: #6366f1;" data-detail-trigger
                      data-detail-badge="ERPNext &bull; Frappe"
                      data-detail-title="ERPNext UI Themes"
-                     data-detail-desc="Design system and theme engine for Frappe/ERPNext Desk with design tokens, six theme presets, and light/dark/auto appearance modes."
+                     data-detail-desc="Design system and theme engine for Frappe/ERPNext Desk featuring CSS design tokens, six curated theme presets, and light/dark/auto appearance modes to give ERPNext a modern, cohesive workspace without modifying core files."
+                     data-detail-features="Reusable CSS design tokens built for Frappe/ERPNext Desk|Six curated built-in theme presets|Light, dark &amp; auto system appearance modes|Non-invasive drop-in styling preserving all core Desk workflows|MIT-licensed, lightweight &amp; easy to install via bench"
                      data-detail-tech="ERPNext, Frappe, CSS, JavaScript"
-                     data-detail-link="https://github.com/Kunalgadgi/erpnext_ui_theme">
-                    <div class="bento-icon mb-3"><i class="bi bi-palette"></i></div>
-                    <h5 class="fw-bold mb-2">ERPNext UI Themes</h5>
-                    <p class="text-secondary small mb-3">Theme engine for Frappe/ERPNext Desk with six presets and light/dark/auto modes.</p>
-                    <a href="https://github.com/Kunalgadgi/erpnext_ui_theme" target="_blank" rel="noopener noreferrer" class="ai-card-link direct-link">GitHub <i class="bi bi-arrow-right ms-1"></i></a>
-                </div>
+                     data-detail-link="https://github.com/Kunalgadgi/erpnext_ui_theme"
+                     data-detail-link-label="View on GitHub">
+                    <span class="pp-watermark" aria-hidden="true">01</span>
+                    <div class="pp-top">
+                        <div class="pp-icon-orb"><i class="bi bi-palette"></i></div>
+                        <span class="pp-badge">ERPNext &bull; Theme Engine</span>
+                    </div>
+                    <h4 class="pp-title">ERPNext UI Themes</h4>
+                    <p class="pp-desc">Design system and theme engine for Frappe/ERPNext Desk with six curated presets and light/dark/auto modes.</p>
+                    <div class="pp-tags">
+                        <span>CSS Tokens</span><span>6 Presets</span><span>Dark / Light</span>
+                    </div>
+                    <div class="pp-actions">
+                        <span class="pp-brief-cue">Inspect Brief <i class="bi bi-arrow-right"></i></span>
+                        <a href="https://github.com/Kunalgadgi/erpnext_ui_theme" target="_blank" rel="noopener noreferrer" class="pp-gh-btn direct-link">
+                            <i class="bi bi-github"></i> GitHub
+                        </a>
+                    </div>
+                </article>
             </div>
-            <div class="col-md-6 col-lg-4 reveal">
-                <div class="bento-card" data-detail-trigger
-                     data-detail-badge="ERPNext App"
+            <div class="pp-span-5 reveal">
+                <article class="pp-card" style="--pp-accent: #818cf8; --pp-accent-2: #c084fc;" data-detail-trigger
+                     data-detail-badge="ERPNext v16 App"
                      data-detail-title="SkyERP"
-                     data-detail-desc="Whitelabel ERPNext app that hides extra fields for a clean, streamlined user interface. Supports Frappe/ERPNext v16."
-                     data-detail-tech="ERPNext v16, Frappe, Python, JavaScript"
-                     data-detail-link="https://github.com/Kunalgadgi/Skyerp">
-                    <div class="bento-icon mb-3"><i class="bi bi-box-seam"></i></div>
-                    <h5 class="fw-bold mb-2">SkyERP</h5>
-                    <p class="text-secondary small mb-3">Whitelabel ERPNext app hiding extra fields for a clean UI (v16 supported).</p>
-                    <a href="https://github.com/Kunalgadgi/Skyerp" target="_blank" rel="noopener noreferrer" class="ai-card-link direct-link">GitHub <i class="bi bi-arrow-right ms-1"></i></a>
-                </div>
+                     data-detail-desc="Whitelabel ERPNext v16 app published under SKYDOT that streamlines the ERPNext Desk through custom CSS and JS hooks — hiding redundant grid gear icons, simplifying print button actions, and removing visual clutter for end users."
+                     data-detail-features="Whitelabel Desk CSS overrides via app_include_css (custom.css)|Custom client scripts: hide_grid_gear.js &amp; print_button.js|Streamlined form and child-table UI for faster data entry|Bench-installable on Frappe/ERPNext version-16|GitHub Actions CI workflow &amp; MIT license|Pre-commit code quality: ruff, eslint, prettier &amp; pyupgrade"
+                     data-detail-tech="ERPNext v16, Frappe, Python, JavaScript, CSS"
+                     data-detail-link="https://github.com/Kunalgadgi/Skyerp"
+                     data-detail-link-label="View on GitHub">
+                    <span class="pp-watermark" aria-hidden="true">02</span>
+                    <div class="pp-top">
+                        <div class="pp-icon-orb"><i class="bi bi-box-seam"></i></div>
+                        <span class="pp-badge">ERPNext v16</span>
+                    </div>
+                    <h4 class="pp-title">SkyERP</h4>
+                    <p class="pp-desc">Whitelabel ERPNext v16 app simplifying Desk forms with custom CSS &amp; JS hooks.</p>
+                    <div class="pp-tags">
+                        <span>Whitelabel</span><span>Frappe v16</span><span>CI</span>
+                    </div>
+                    <div class="pp-actions">
+                        <span class="pp-brief-cue">Inspect Brief <i class="bi bi-arrow-right"></i></span>
+                        <a href="https://github.com/Kunalgadgi/Skyerp" target="_blank" rel="noopener noreferrer" class="pp-gh-btn direct-link">
+                            <i class="bi bi-github"></i> GitHub
+                        </a>
+                    </div>
+                </article>
             </div>
-            <div class="col-md-6 col-lg-4 reveal">
-                <div class="bento-card" data-detail-trigger
-                     data-detail-badge="ERPNext Module"
-                     data-detail-title="Casting Foundry"
-                     data-detail-desc="Frappe/ERPNext module for foundry management: production allocation, heat and mould management, material ledger tracking, scrap batch and disposition, QC records."
-                     data-detail-tech="ERPNext, Frappe, Python, MariaDB"
-                     data-detail-link="https://github.com/Kunalgadgi/casting-foundry">
-                    <div class="bento-icon mb-3"><i class="bi bi-fire"></i></div>
-                    <h5 class="fw-bold mb-2">Casting Foundry</h5>
-                    <p class="text-secondary small mb-3">Foundry management module for heat, mould, scrap batch, and QC tracking.</p>
-                    <a href="https://github.com/Kunalgadgi/casting-foundry" target="_blank" rel="noopener noreferrer" class="ai-card-link direct-link">GitHub <i class="bi bi-arrow-right ms-1"></i></a>
-                </div>
+            <div class="pp-span-5 reveal">
+                <article class="pp-card" style="--pp-accent: #f97316; --pp-accent-2: #ef4444;" data-detail-trigger
+                     data-detail-badge="ERPNext v16 Module"
+                     data-detail-title="Metal Casting Foundry"
+                     data-detail-desc="Smart Foundry ERP built for EDCons (MKS) Castings Pvt. Ltd. Provides complete end-to-end foundry traceability from raw material QC to finished goods dispatch, paired with a real-time 3D WebGL Three.js Smart Foundry Control Tower."
+                     data-detail-features="Marking-wise &amp; Set-wise Sales Orders with auto Set ID &amp; pattern reservation|Recoverable pattern billing &amp; Foundry Pattern Request automation|Customer-owned vs. company material isolation &amp; Raw Material QC|Full production chain: Sand Batch → Heat → Test Bar QC → Moulding → Pouring → Shakeout Lot → Operation &amp; Labour → Load Test → Final QC → Packing|3D Smart Foundry Control Tower (WebGL Three.js + 2D KPI fallback)|Built-in reports: Heat Yield &amp; Metal Loss, Labour Payout Summary, Customer Profitability &amp; Final QC Summary|Dedicated Desk pages: Foundry Control Tower &amp; Foundry Shop Floor"
+                     data-detail-tech="ERPNext v16, Frappe, Python 3.14, MariaDB, Three.js"
+                     data-detail-link="https://github.com/Kunalgadgi/metal-casting-foundry"
+                     data-detail-link-label="View on GitHub">
+                    <span class="pp-watermark" aria-hidden="true">03</span>
+                    <div class="pp-top">
+                        <div class="pp-icon-orb"><i class="bi bi-fire"></i></div>
+                        <span class="pp-badge">Smart Foundry ERP</span>
+                    </div>
+                    <h4 class="pp-title">Metal Casting Foundry</h4>
+                    <p class="pp-desc">End-to-end foundry traceability with a 3D WebGL Three.js Control Tower.</p>
+                    <div class="pp-tags">
+                        <span>Three.js 3D</span><span>Heat → QC</span><span>v16</span>
+                    </div>
+                    <div class="pp-actions">
+                        <span class="pp-brief-cue">Inspect Brief <i class="bi bi-arrow-right"></i></span>
+                        <a href="https://github.com/Kunalgadgi/metal-casting-foundry" target="_blank" rel="noopener noreferrer" class="pp-gh-btn direct-link">
+                            <i class="bi bi-github"></i> GitHub
+                        </a>
+                    </div>
+                </article>
             </div>
-            <div class="col-md-6 col-lg-3 reveal">
-                <div class="bento-card" data-detail-trigger
-                     data-detail-badge="Django"
-                     data-detail-title="GUI Registration System"
-                     data-detail-desc="User-friendly GUI registration system with database integration using Django ORM."
-                     data-detail-tech="Python, Django, ORM, Tkinter">
-                    <div class="bento-icon mb-3"><i class="bi bi-ui-checks"></i></div>
-                    <h6 class="fw-bold mb-2">GUI Registration System</h6>
-                    <p class="text-secondary small mb-0">Registration system with database integration using Django ORM.</p>
-                </div>
+            <div class="pp-span-7 reveal">
+                <article class="pp-card" style="--pp-accent: #22d3ee; --pp-accent-2: #10b981;" data-detail-trigger
+                     data-detail-badge="ERPNext 15 App"
+                     data-detail-title="Recon Tool (Bank Reco)"
+                     data-detail-desc="Zoho Books-style Bank Reconciliation workspace for ERPNext 15. Adds a dedicated Desk page going far beyond standard matching with scored voucher suggestions, rule-based auto-categorization, one-click voucher creation, splitting, unmatching, and statement-period tracking."
+                     data-detail-features="Paginated, filterable Bank Transactions list (matched/unmatched, date, search, sort)|Live GL opening/closing vs. statement balance summary with variance highlight|Smart voucher scoring (0–100) on amount, date, UTR/ref, party &amp; invoice number|Auto Reconcile, Auto Internal Transfer, Contra Entry &amp; Loan flows with duplicate detection|Categorize panel to create Expense, Income, Journal or Transfer vouchers in one click|Bank Rules engine (Contains / Starts With / Exact + Money In/Out + priority) &amp; history learning|Split transaction across multiple vouchers, Unreconcile &amp; Reconcile Periods tracking"
+                     data-detail-tech="ERPNext 15, Frappe, Python, JavaScript, MariaDB"
+                     data-detail-link="https://github.com/Kunalgadgi/bank-reco"
+                     data-detail-link-label="View on GitHub">
+                    <span class="pp-watermark" aria-hidden="true">04</span>
+                    <div class="pp-top">
+                        <div class="pp-icon-orb"><i class="bi bi-bank"></i></div>
+                        <span class="pp-badge">ERPNext 15 &bull; Finance</span>
+                    </div>
+                    <h4 class="pp-title">Recon Tool (Bank Reco)</h4>
+                    <p class="pp-desc">Zoho Books-style Bank Reconciliation workspace with 0–100 voucher scoring, rules engine &amp; auto-matching.</p>
+                    <div class="pp-tags">
+                        <span>Auto Reconcile</span><span>Bank Rules</span><span>Split Txn</span>
+                    </div>
+                    <div class="pp-actions">
+                        <span class="pp-brief-cue">Inspect Brief <i class="bi bi-arrow-right"></i></span>
+                        <a href="https://github.com/Kunalgadgi/bank-reco" target="_blank" rel="noopener noreferrer" class="pp-gh-btn direct-link">
+                            <i class="bi bi-github"></i> GitHub
+                        </a>
+                    </div>
+                </article>
             </div>
-            <div class="col-md-6 col-lg-3 reveal">
-                <div class="bento-card" data-detail-trigger
-                     data-detail-badge="Django + MySQL"
-                     data-detail-title="Admin Dashboard"
-                     data-detail-desc="Employee Management System with attendance tracking and data visualizations."
-                     data-detail-tech="Python, Django, MySQL">
-                    <div class="bento-icon mb-3"><i class="bi bi-speedometer2"></i></div>
-                    <h6 class="fw-bold mb-2">Admin Dashboard</h6>
-                    <p class="text-secondary small mb-0">Employee management with attendance tracking and charts.</p>
-                </div>
+            <div class="pp-span-6 reveal">
+                <article class="pp-card" style="--pp-accent: #a78bfa; --pp-accent-2: #38bdf8;" data-detail-trigger
+                     data-detail-badge="Django Portal"
+                     data-detail-title="University Admission Portal"
+                     data-detail-desc="Full Django university and PhD admission portal structured across modular apps (phd_admission, personal_details, employment_details, phd_academic_qualifications, university_admission, and master_control_project) with media upload handling and UGC category support."
+                     data-detail-features="Modular Django architecture for PhD &amp; university admission workflows|Personal details, employment history &amp; academic qualifications apps|Profile photo &amp; signature upload handling with dedicated media storage|UGC category schema migrations, SQL scripts &amp; verification utilities|Master control admin project for centralized record management|Data population &amp; testing scripts for rapid migration and QA"
+                     data-detail-tech="Python, Django, SQLite, HTML/CSS, JavaScript"
+                     data-detail-link="https://github.com/Kunalgadgi/University-"
+                     data-detail-link-label="View on GitHub">
+                    <span class="pp-watermark" aria-hidden="true">05</span>
+                    <div class="pp-top">
+                        <div class="pp-icon-orb"><i class="bi bi-mortarboard"></i></div>
+                        <span class="pp-badge">Django Portal</span>
+                    </div>
+                    <h4 class="pp-title">University Admission Portal</h4>
+                    <p class="pp-desc">Modular Django PhD &amp; university admission portal with document uploads and master admin.</p>
+                    <div class="pp-tags">
+                        <span>Django</span><span>Media Uploads</span><span>UGC</span>
+                    </div>
+                    <div class="pp-actions">
+                        <span class="pp-brief-cue">Inspect Brief <i class="bi bi-arrow-right"></i></span>
+                        <a href="https://github.com/Kunalgadgi/University-" target="_blank" rel="noopener noreferrer" class="pp-gh-btn direct-link">
+                            <i class="bi bi-github"></i> GitHub
+                        </a>
+                    </div>
+                </article>
             </div>
-            <div class="col-md-6 col-lg-3 reveal">
-                <div class="bento-card" data-detail-trigger
-                     data-detail-badge="POS System"
-                     data-detail-title="SkyPOS"
-                     data-detail-desc="Point of Sale system for retail businesses with inventory management and billing."
-                     data-detail-tech="Python, Frappe, ERPNext, POS">
-                    <div class="bento-icon mb-3"><i class="bi bi-cart3"></i></div>
-                    <h6 class="fw-bold mb-2">SkyPOS</h6>
-                    <p class="text-secondary small mb-0">Retail POS system with inventory management and billing.</p>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-3 reveal">
-                <div class="bento-card" data-detail-trigger
-                     data-detail-badge="University Portal"
-                     data-detail-title="CBLU Admission Portal"
-                     data-detail-desc="Admission portal for Chaudhary Bansi Lal University with online application system."
-                     data-detail-tech="Python, Django, HTML/CSS, JS">
-                    <div class="bento-icon mb-3"><i class="bi bi-mortarboard"></i></div>
-                    <h6 class="fw-bold mb-2">CBLU Admission Portal</h6>
-                    <p class="text-secondary small mb-0">Online university admission and application portal.</p>
-                </div>
+            <div class="pp-span-6 reveal">
+                <article class="pp-card" style="--pp-accent: #34d399; --pp-accent-2: #06b6d4;" data-detail-trigger
+                     data-detail-badge="Python GUI App"
+                     data-detail-title="Registration Form System"
+                     data-detail-desc="Desktop user registration GUI application built with Python Tkinter and Pillow, connected to a SQL database via db_config.py. Captures user details with validation, stores uploaded profile photos directly as binary BLOBs, and includes a dedicated photo viewer script."
+                     data-detail-features="Clean Tkinter registration UI (first/last name, username, email, phone &amp; password)|Required-field &amp; password confirmation validation with error dialogs|Live profile photo selection, resize &amp; preview using Pillow (PIL)|Binary BLOB photo &amp; record insertion into MySQL via db_config.py|Dedicated photo retrieval viewer utility (view_photo.py)|One-click form reset restoring default upload placeholder image"
+                     data-detail-tech="Python, Tkinter, Pillow (PIL), MySQL"
+                     data-detail-link="https://github.com/Kunalgadgi/registraton-form"
+                     data-detail-link-label="View on GitHub">
+                    <span class="pp-watermark" aria-hidden="true">06</span>
+                    <div class="pp-top">
+                        <div class="pp-icon-orb"><i class="bi bi-ui-checks"></i></div>
+                        <span class="pp-badge">Python GUI</span>
+                    </div>
+                    <h4 class="pp-title">Registration Form System</h4>
+                    <p class="pp-desc">Tkinter desktop registration GUI with live Pillow preview, MySQL BLOB storage &amp; photo viewer.</p>
+                    <div class="pp-tags">
+                        <span>Tkinter</span><span>Pillow</span><span>MySQL</span>
+                    </div>
+                    <div class="pp-actions">
+                        <span class="pp-brief-cue">Inspect Brief <i class="bi bi-arrow-right"></i></span>
+                        <a href="https://github.com/Kunalgadgi/registraton-form" target="_blank" rel="noopener noreferrer" class="pp-gh-btn direct-link">
+                            <i class="bi bi-github"></i> GitHub
+                        </a>
+                    </div>
+                </article>
             </div>
         </div>
     </div>

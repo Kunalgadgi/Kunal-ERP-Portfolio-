@@ -1,6 +1,6 @@
 # Kunal Gadgi — ERPNext Consultant Portfolio
 
-A full Django + Bootstrap 5 portfolio website for an ERPNext consultant / full-stack developer. All content is managed through Django Admin — no template editing needed to update the site.
+A full Django + Bootstrap 5 portfolio website for an ERPNext consultant & website developer. All content is managed through Django Admin — no template editing needed to update the site.
 
 **Live site:** _(add your deployed URL here)_
 
@@ -10,7 +10,6 @@ A full Django + Bootstrap 5 portfolio website for an ERPNext consultant / full-s
 - About page: bio, experience timeline, technical arsenal, personal projects
 - Portfolio / Projects page with detail pages, industry filter, image gallery
 - Case Studies page
-- Blog with categories
 - Contact form (saves to DB + optional email notification)
 - Resume/CV download
 - Light/dark theme toggle
@@ -27,7 +26,11 @@ A full Django + Bootstrap 5 portfolio website for an ERPNext consultant / full-s
 ## Personal Projects Featured
 
 - [ERPNext UI Themes](https://github.com/Kunalgadgi/erpnext_ui_theme) — design system and theme engine for Frappe/ERPNext Desk (MIT)
-- [SkyERP](https://github.com/Kunalgadgi/Skyerp) — whitelabel ERPNext app (MIT)
+- [SkyERP](https://github.com/Kunalgadgi/Skyerp) — whitelabel ERPNext app hiding extra fields for a clean UI
+- [Metal Casting Foundry](https://github.com/Kunalgadgi/metal-casting-foundry) — Frappe/ERPNext module for heat, mould, scrap batch, and QC tracking
+- [Bank Reconciliation](https://github.com/Kunalgadgi/bank-reco) — custom Frappe/ERPNext app for bank statement imports and reconciliation
+- [GUI Registration System](https://github.com/Kunalgadgi/registraton-form) — registration system with database integration using Django ORM
+- [University Admission Portal](https://github.com/Kunalgadgi/University-) — online university admission and application portal
 
 ## Setup
 

@@ -24,12 +24,18 @@
                     </div>
                     <div class="cs-meta-item">
                         <div class="cs-meta-label">Role</div>
-                        <div class="cs-meta-value">ERPNext Functional &amp; Full Stack Developer</div>
+                        <div class="cs-meta-value">ERPNext Functional &amp; Implementation Consultant</div>
                     </div>
                     <div class="cs-meta-item">
                         <div class="cs-meta-label">Status</div>
                         <div class="cs-meta-value"><span style="color:#22c55e;">&bull;</span> Deployed</div>
                     </div>
+                    {% if study.modules %}
+                    <div class="cs-meta-item">
+                        <div class="cs-meta-label">Modules</div>
+                        <div class="cs-meta-value">{{ study.modules|length }} ERPNext Modules</div>
+                    </div>
+                    {% endif %}
                     {% if study.website %}
                     <div class="cs-meta-item mb-0">
                         <a href="{{ study.website }}" target="_blank" rel="noopener noreferrer"
@@ -58,40 +64,59 @@
 
 <section class="section-padding">
     <div class="container">
-        <!-- Numbered Interactive Cards (Click to expand in drawer) -->
+        <!-- Animated End-to-End Workflow Architecture -->
+        {% if study.architecture %}
+        <div class="mb-5 reveal">
+            <span class="section-label">System Flow</span>
+            <h3 class="fw-bold mt-1 mb-3">End-to-End Workflow</h3>
+            <div class="cs-flow-strip">
+                {% for step in study.architecture %}
+                <div class="cs-flow-node">
+                    <span class="cs-flow-num">{{ forloop.counter|stringformat:"02d" }}</span>
+                    <span class="cs-flow-label">{{ step }}</span>
+                </div>
+                {% if not forloop.last %}
+                <i class="bi bi-arrow-right cs-flow-sep" aria-hidden="true"></i>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Full Overview / Problem / Solution Cards -->
         <div class="row g-3 mb-4">
             <div class="col-md-4 reveal">
-                <div class="bento-card" data-detail-trigger data-detail-badge="01 &bull; Overview"
+                <div class="bento-card h-100" data-detail-trigger data-detail-badge="01 &bull; Overview"
                     data-detail-title="Project Overview" data-detail-desc="{{ study.overview }}"
                     data-detail-tech="{{ study.tech_stack|join:', ' }}">
                     <span class="process-num">01 &bull; Overview</span>
                     <h5 class="fw-bold mb-2">Project Goal</h5>
-                    <p class="text-secondary small mb-0">{{ study.overview|truncatewords:28 }}</p>
+                    <p class="text-secondary small mb-0">{{ study.overview }}</p>
                 </div>
             </div>
             <div class="col-md-4 reveal">
-                <div class="bento-card" data-detail-trigger data-detail-badge="02 &bull; Challenge"
+                <div class="bento-card h-100" data-detail-trigger data-detail-badge="02 &bull; Challenge"
                     data-detail-title="The Problem" data-detail-desc="{{ study.problem }}">
                     <span class="process-num">02 &bull; Challenge</span>
                     <h5 class="fw-bold mb-2">The Problem</h5>
-                    <p class="text-secondary small mb-0">{{ study.problem|truncatewords:28 }}</p>
+                    <p class="text-secondary small mb-0">{{ study.problem }}</p>
                 </div>
             </div>
             <div class="col-md-4 reveal">
-                <div class="bento-card" data-detail-trigger data-detail-badge="03 &bull; Solution"
+                <div class="bento-card h-100" data-detail-trigger data-detail-badge="03 &bull; Solution"
                     data-detail-title="The Solution" data-detail-desc="{{ study.solution }}"
                     data-detail-features="{{ study.features|join:'|' }}"
                     data-detail-tech="{{ study.tech_stack|join:', ' }}">
                     <span class="process-num">03 &bull; Solution</span>
                     <h5 class="fw-bold mb-2">The Solution</h5>
-                    <p class="text-secondary small mb-0">{{ study.solution|truncatewords:28 }}</p>
+                    <p class="text-secondary small mb-0">{{ study.solution }}</p>
                 </div>
             </div>
         </div>
 
-        <div class="row g-3 mb-5">
+        <div class="row g-3 mb-4">
             <div class="col-lg-7 reveal">
-                <div class="bento-card">
+                <div class="bento-card h-100">
                     <span class="section-label">Key Deliverables</span>
                     <h3 class="fw-bold mt-1 mb-4">Main Features &amp; Responsibilities</h3>
                     <ul class="list-unstyled mb-0 ai-feature-list">
@@ -107,17 +132,62 @@
                 </div>
             </div>
             <div class="col-lg-5 reveal">
-                <div class="bento-card">
-                    <span class="section-label">Architecture</span>
-                    <h3 class="fw-bold mt-1 mb-4">Technology Stack</h3>
-                    <div class="d-flex flex-wrap gap-2">
-                        {% for tech in study.tech_stack %}
-                        <span class="ai-tech-pill lg">{{ tech }}</span>
-                        {% endfor %}
+                <div class="bento-card h-100 d-flex flex-column gap-4">
+                    {% if study.modules %}
+                    <div>
+                        <span class="section-label">ERP Scope</span>
+                        <h4 class="fw-bold mt-1 mb-3">Modules Implemented</h4>
+                        <div class="d-flex flex-wrap gap-2">
+                            {% for mod in study.modules %}
+                            <span class="ai-tech-pill lg">{{ mod }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+                    <div>
+                        <span class="section-label">Architecture</span>
+                        <h4 class="fw-bold mt-1 mb-3">Technology Stack</h4>
+                        <div class="d-flex flex-wrap gap-2">
+                            {% for tech in study.tech_stack %}
+                            <span class="ai-tech-pill lg">{{ tech }}</span>
+                            {% endfor %}
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
+
+        <!-- Outcomes & Technical Deliverables -->
+        {% if study.outcomes or study.deliverables %}
+        <div class="row g-3 mb-5">
+            {% if study.outcomes %}
+            <div class="col-md-6 reveal">
+                <div class="bento-card h-100">
+                    <span class="section-label">Business Impact</span>
+                    <h4 class="fw-bold mt-1 mb-3">Key Outcomes</h4>
+                    <ul class="list-unstyled mb-0 ai-feature-list">
+                        {% for out in study.outcomes %}
+                        <li><i class="bi bi-graph-up-arrow me-2 text-success"></i><span>{{ out }}</span></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            {% endif %}
+            {% if study.deliverables %}
+            <div class="col-md-6 reveal">
+                <div class="bento-card h-100">
+                    <span class="section-label">Handover</span>
+                    <h4 class="fw-bold mt-1 mb-3">Technical Deliverables</h4>
+                    <ul class="list-unstyled mb-0 ai-feature-list">
+                        {% for deliv in study.deliverables %}
+                        <li><i class="bi bi-box-seam me-2"></i><span>{{ deliv }}</span></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
 
         {% if study.screenshots %}
         <div class="mb-5 reveal">

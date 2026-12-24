@@ -36,18 +36,24 @@
                 <div class="ai-project-card h-100" data-detail-trigger
                      data-detail-badge="CRM Module"
                      data-detail-title="CRM Module Customization"
-                     data-detail-desc="Customized ERPNext CRM module streamlining lead capture, opportunity pipelines, and automated follow-ups."
-                     data-detail-features="Lead source &amp; assignment rules|Opportunity pipeline tracking|Automated follow-up reminders|Sales conversion dashboards"
-                     data-detail-tech="ERPNext, Frappe, Python, JavaScript"
-                     data-detail-link="{% url 'case_studies' %}">
+                     data-detail-desc="End-to-end ERPNext CRM customization designed to unify inbound lead capture (web forms, IndiaMART, WhatsApp), automate territory/salesperson assignment, track opportunity stages with expected closing values, and prevent missed follow-ups through scheduled reminders and conversion dashboards."
+                     data-detail-features="Automated lead capture from web forms, email &amp; IndiaMART|Rule-based lead assignment by territory &amp; product line|Opportunity pipeline with stage probabilities &amp; expected revenue|Automated follow-up alerts, call logs &amp; next-action tracking|Custom Quotation link directly from Opportunity|Lead-to-Customer conversion &amp; salesperson performance reports"
+                     data-detail-tech="ERPNext, Frappe, Python, JavaScript, REST API"
+                     data-detail-link="{% url 'case_studies' %}"
+                     data-detail-link-label="See Related Case Studies">
                     <div class="cs-thumb-img">
                         <img src="{% static 'images/CRM.png' %}" alt="CRM Module" loading="lazy">
                         <span class="ai-project-badge">CRM</span>
                     </div>
-                    <div class="p-4">
+                    <div class="p-4 d-flex flex-column">
                         <h5 class="fw-bold mb-2">CRM Module Customization</h5>
-                        <p class="text-secondary small mb-3">Lead management, opportunity tracking, and automated follow-ups.</p>
-                        <span class="ai-card-link">Explore Module <i class="bi bi-arrow-right ms-1"></i></span>
+                        <p class="text-secondary small mb-3 flex-grow-1">Lead capture, territory assignment, opportunity pipeline tracking, automated follow-up reminders, and conversion dashboards.</p>
+                        <div class="d-flex flex-wrap gap-1 mb-3">
+                            <span class="ai-tech-pill">Lead Capture</span>
+                            <span class="ai-tech-pill">Pipeline</span>
+                            <span class="ai-tech-pill">Auto Follow-up</span>
+                        </div>
+                        <span class="ai-card-link">Read Brief Note <i class="bi bi-arrow-right ms-1"></i></span>
                     </div>
                 </div>
             </div>
@@ -55,18 +61,24 @@
                 <div class="ai-project-card h-100" data-detail-trigger
                      data-detail-badge="Accounting Module"
                      data-detail-title="Accounting Module Setup"
-                     data-detail-desc="Complete ERPNext accounting implementation with structured Chart of Accounts, taxes, and financial statements."
-                     data-detail-features="Chart of Accounts setup|Tax templates &amp; reconciliation|Receivables &amp; payables workflows|Real-time P&amp;L and Balance Sheet"
+                     data-detail-desc="Structured ERPNext Accounting implementation covering multi-level Chart of Accounts, cost centers, automated tax templates, Zoho Books-style bank reconciliation, receivables/payables aging, payment reminders, and audit-ready real-time financial statements."
+                     data-detail-features="Company-specific Chart of Accounts &amp; Cost Center hierarchy|Sales/Purchase Tax templates, TDS &amp; withholding automation|Bank statement import, auto-matching &amp; reconciliation workspace|Payment Terms, credit limits &amp; overdue aging alerts|Automated Journal Entries for depreciation, payroll &amp; accruals|Real-time P&amp;L, Balance Sheet, Cash Flow &amp; Trial Balance reports"
                      data-detail-tech="ERPNext, Frappe, Python, MariaDB"
-                     data-detail-link="{% url 'case_studies' %}">
+                     data-detail-link="{% url 'case_studies' %}"
+                     data-detail-link-label="See Related Case Studies">
                     <div class="cs-thumb-img">
                         <img src="{% static 'images/accounting.jpg' %}" alt="Accounting Module" loading="lazy">
                         <span class="ai-project-badge">Accounting</span>
                     </div>
-                    <div class="p-4">
+                    <div class="p-4 d-flex flex-column">
                         <h5 class="fw-bold mb-2">Accounting Module Setup</h5>
-                        <p class="text-secondary small mb-3">Chart of accounts, tax rules, and financial reporting.</p>
-                        <span class="ai-card-link">Explore Module <i class="bi bi-arrow-right ms-1"></i></span>
+                        <p class="text-secondary small mb-3 flex-grow-1">Chart of Accounts, cost centers, tax/TDS automation, bank reconciliation, aging alerts, and live P&amp;L / Balance Sheet reporting.</p>
+                        <div class="d-flex flex-wrap gap-1 mb-3">
+                            <span class="ai-tech-pill">COA &amp; TDS</span>
+                            <span class="ai-tech-pill">Bank Reco</span>
+                            <span class="ai-tech-pill">P&amp;L / BS</span>
+                        </div>
+                        <span class="ai-card-link">Read Brief Note <i class="bi bi-arrow-right ms-1"></i></span>
                     </div>
                 </div>
             </div>
@@ -74,18 +86,24 @@
                 <div class="ai-project-card h-100" data-detail-trigger
                      data-detail-badge="Selling Module"
                      data-detail-title="Selling Module Integration"
-                     data-detail-desc="End-to-end sales workflow setup from quotations and sales orders to delivery notes and customer portal."
-                     data-detail-features="Quotation &amp; print format templates|Sales order approval workflows|Delivery &amp; dispatch tracking|Customer portal access"
-                     data-detail-tech="ERPNext, Frappe, JavaScript, Python"
-                     data-detail-link="{% url 'case_studies' %}">
+                     data-detail-desc="Complete order-to-cash workflow connecting branded Quotations, multi-level Sales Order approvals, price lists &amp; discount controls, partial dispatch Delivery Notes, Sales Invoices, and a self-service customer portal for live order status."
+                     data-detail-features="Branded Jinja/HTML Quotation &amp; Sales Order print formats|Dynamic Price Lists, pricing rules &amp; margin approval controls|Role-based Sales Order workflow &amp; credit limit checks|Partial/full Delivery Note dispatch &amp; transporter tracking|Automated Sales Invoice &amp; payment link generation|Customer Portal access with order, delivery &amp; ledger visibility"
+                     data-detail-tech="ERPNext, Frappe, JavaScript, Python, Jinja"
+                     data-detail-link="{% url 'case_studies' %}"
+                     data-detail-link-label="See Related Case Studies">
                     <div class="cs-thumb-img">
                         <img src="{% static 'images/selling.jpg' %}" alt="Selling Module" loading="lazy">
                         <span class="ai-project-badge">Selling</span>
                     </div>
-                    <div class="p-4">
+                    <div class="p-4 d-flex flex-column">
                         <h5 class="fw-bold mb-2">Selling Module Integration</h5>
-                        <p class="text-secondary small mb-3">Sales orders, quotation templates, and customer portal integration.</p>
-                        <span class="ai-card-link">Explore Module <i class="bi bi-arrow-right ms-1"></i></span>
+                        <p class="text-secondary small mb-3 flex-grow-1">Order-to-cash setup with branded quotes, price lists, approval workflows, dispatch tracking, and customer portal access.</p>
+                        <div class="d-flex flex-wrap gap-1 mb-3">
+                            <span class="ai-tech-pill">Order-to-Cash</span>
+                            <span class="ai-tech-pill">Print Formats</span>
+                            <span class="ai-tech-pill">Portal</span>
+                        </div>
+                        <span class="ai-card-link">Read Brief Note <i class="bi bi-arrow-right ms-1"></i></span>
                     </div>
                 </div>
             </div>
@@ -93,18 +111,24 @@
                 <div class="ai-project-card h-100" data-detail-trigger
                      data-detail-badge="Buying Module"
                      data-detail-title="Buying Module Setup"
-                     data-detail-desc="Automated procurement workflow covering material requests, RFQs, supplier quotations, and purchase orders."
-                     data-detail-features="Material Request to PO flow|Supplier comparison &amp; portal|Purchase receipt &amp; QC checks|Vendor payable automation"
+                     data-detail-desc="Controlled procure-to-pay automation starting from automated Material Requests triggered by reorder levels, through RFQ &amp; Supplier Quotation comparisons, approved Purchase Orders, inward QC-linked Purchase Receipts, and three-way matched Purchase Invoices."
+                     data-detail-features="Auto Material Request creation from minimum stock rules|RFQ distribution &amp; side-by-side Supplier Quotation comparison|Multi-level Purchase Order approval matrix &amp; budget checks|Supplier Portal for quote submission &amp; PO acknowledgment|Purchase Receipt linked with incoming Quality Inspection|Three-way matching (PO vs. Receipt vs. Invoice) &amp; vendor analytics"
                      data-detail-tech="ERPNext, Frappe, Python, MariaDB"
-                     data-detail-link="{% url 'case_studies' %}">
+                     data-detail-link="{% url 'case_studies' %}"
+                     data-detail-link-label="See Related Case Studies">
                     <div class="cs-thumb-img">
                         <img src="{% static 'images/buying.jpg' %}" alt="Buying Module" loading="lazy">
                         <span class="ai-project-badge">Buying</span>
                     </div>
-                    <div class="p-4">
+                    <div class="p-4 d-flex flex-column">
                         <h5 class="fw-bold mb-2">Buying Module Setup</h5>
-                        <p class="text-secondary small mb-3">Purchase orders, supplier portal, and procurement automation.</p>
-                        <span class="ai-card-link">Explore Module <i class="bi bi-arrow-right ms-1"></i></span>
+                        <p class="text-secondary small mb-3 flex-grow-1">Procure-to-pay flow with auto Material Requests, RFQ comparisons, PO approvals, inward QC, and three-way invoice matching.</p>
+                        <div class="d-flex flex-wrap gap-1 mb-3">
+                            <span class="ai-tech-pill">RFQ Compare</span>
+                            <span class="ai-tech-pill">PO Approval</span>
+                            <span class="ai-tech-pill">3-Way Match</span>
+                        </div>
+                        <span class="ai-card-link">Read Brief Note <i class="bi bi-arrow-right ms-1"></i></span>
                     </div>
                 </div>
             </div>
@@ -112,18 +136,24 @@
                 <div class="ai-project-card h-100" data-detail-trigger
                      data-detail-badge="Stock Module"
                      data-detail-title="Stock Module Implementation"
-                     data-detail-desc="Multi-warehouse inventory control with barcode scanning, batch/serial tracking, and stock reconciliation."
-                     data-detail-features="Multi-warehouse stock ledger|Batch &amp; serial number tracking|Barcode scanning support|Reorder alerts &amp; reconciliation"
+                     data-detail-desc="Accurate multi-warehouse inventory system supporting FIFO/Moving Average valuation, batch &amp; expiry control, serial number traceability, barcode scanning for faster pick/pack/receive, landed cost vouchers, and cycle-count stock reconciliations."
+                     data-detail-features="Tree-structured multi-warehouse &amp; bin-level stock ledger|Batch/lot expiry &amp; Serial No lifecycle traceability|Barcode scanning for Material Transfers, Receipts &amp; Delivery|Subcontracting vendor warehouse &amp; job-work stock tracking|Landed Cost Voucher allocation (freight, customs, handling)|Automated reorder alerts, stock aging &amp; reconciliation reports"
                      data-detail-tech="ERPNext, Frappe, Python, JavaScript"
-                     data-detail-link="{% url 'case_studies' %}">
+                     data-detail-link="{% url 'case_studies' %}"
+                     data-detail-link-label="See Related Case Studies">
                     <div class="cs-thumb-img">
                         <img src="{% static 'images/stock.jpg' %}" alt="Stock Module" loading="lazy">
                         <span class="ai-project-badge">Stock</span>
                     </div>
-                    <div class="p-4">
+                    <div class="p-4 d-flex flex-column">
                         <h5 class="fw-bold mb-2">Stock Module Implementation</h5>
-                        <p class="text-secondary small mb-3">Inventory control with barcode scanning and warehouse management.</p>
-                        <span class="ai-card-link">Explore Module <i class="bi bi-arrow-right ms-1"></i></span>
+                        <p class="text-secondary small mb-3 flex-grow-1">Multi-warehouse ledger, batch/serial traceability, barcode scanning, landed cost allocation, and reorder alerts.</p>
+                        <div class="d-flex flex-wrap gap-1 mb-3">
+                            <span class="ai-tech-pill">Multi-WH</span>
+                            <span class="ai-tech-pill">Batch / Serial</span>
+                            <span class="ai-tech-pill">Barcode</span>
+                        </div>
+                        <span class="ai-card-link">Read Brief Note <i class="bi bi-arrow-right ms-1"></i></span>
                     </div>
                 </div>
             </div>
@@ -131,18 +161,24 @@
                 <div class="ai-project-card h-100" data-detail-trigger
                      data-detail-badge="Manufacturing Module"
                      data-detail-title="Manufacturing Module"
-                     data-detail-desc="Production planning and shop-floor execution using multi-level BOMs, Work Orders, and job cards."
-                     data-detail-features="Multi-level BOM &amp; routing|Production planning tool|Work Orders &amp; job cards|Scrap &amp; costing analysis"
+                     data-detail-desc="Shop-floor ready ERPNext Manufacturing deployment for discrete, process, foundry, and subcontracted production — uniting multi-level BOMs, routings, capacity-aware Production Plans, Work Orders, Job Cards, scrap tracking, and real-time cost variance analysis."
+                     data-detail-features="Multi-level BOM, alternative items &amp; operation routing setup|Production Plan generating Material Requests &amp; Work Orders|Job Card time tracking by workstation, shift &amp; operator|In-house &amp; subcontracting (job-work) reconciliation workflows|In-process &amp; final Quality Inspection linked to batch release|By-product/scrap recovery &amp; planned vs. actual costing reports"
                      data-detail-tech="ERPNext, Frappe, Python, MariaDB"
-                     data-detail-link="{% url 'case_studies' %}">
+                     data-detail-link="{% url 'case_studies' %}"
+                     data-detail-link-label="See Related Case Studies">
                     <div class="cs-thumb-img">
                         <img src="{% static 'images/manuf.jpg' %}" alt="Manufacturing Module" loading="lazy">
                         <span class="ai-project-badge">Manufacturing</span>
                     </div>
-                    <div class="p-4">
+                    <div class="p-4 d-flex flex-column">
                         <h5 class="fw-bold mb-2">Manufacturing Module</h5>
-                        <p class="text-secondary small mb-3">Production planning, BOMs, and work order management.</p>
-                        <span class="ai-card-link">Explore Module <i class="bi bi-arrow-right ms-1"></i></span>
+                        <p class="text-secondary small mb-3 flex-grow-1">Multi-level BOMs, production planning, Work Orders, Job Cards, subcontracting, QC gates, and scrap/costing variance analysis.</p>
+                        <div class="d-flex flex-wrap gap-1 mb-3">
+                            <span class="ai-tech-pill">Multi-BOM</span>
+                            <span class="ai-tech-pill">Work Orders</span>
+                            <span class="ai-tech-pill">Subcontract</span>
+                        </div>
+                        <span class="ai-card-link">Read Brief Note <i class="bi bi-arrow-right ms-1"></i></span>
                     </div>
                 </div>
             </div>
@@ -150,18 +186,24 @@
                 <div class="ai-project-card h-100" data-detail-trigger
                      data-detail-badge="HR Module"
                      data-detail-title="HR Module Customization"
-                     data-detail-desc="Complete HRMS implementation for employee records, attendance, leave management, and payroll processing."
-                     data-detail-features="Employee lifecycle records|Attendance &amp; shift tracking|Leave allocation &amp; approvals|Automated payroll slips"
+                     data-detail-desc="Complete Frappe HR / HRMS implementation managing the full employee lifecycle from onboarding and biometric attendance sync to shift scheduling, leave policies, expense claims, statutory payroll processing, and automated salary slip distribution."
+                     data-detail-features="Employee onboarding, documents &amp; lifecycle history|Biometric / check-in attendance sync &amp; shift roster planning|Leave types, carry-forward policies &amp; multi-step approvals|Salary Structures with PF, ESIC, PT &amp; TDS deductions|One-click Payroll Entry, bank transfer sheet &amp; email salary slips|Expense claims, loans, appraisals &amp; HR analytics dashboards"
                      data-detail-tech="ERPNext, Frappe HR, Python, JavaScript"
-                     data-detail-link="{% url 'case_studies' %}">
+                     data-detail-link="{% url 'case_studies' %}"
+                     data-detail-link-label="See Related Case Studies">
                     <div class="cs-thumb-img">
                         <img src="{% static 'images/HRMS.jpg' %}" alt="HR Module" loading="lazy">
                         <span class="ai-project-badge">HR</span>
                     </div>
-                    <div class="p-4">
+                    <div class="p-4 d-flex flex-column">
                         <h5 class="fw-bold mb-2">HR Module Customization</h5>
-                        <p class="text-secondary small mb-3">Employee management, payroll processing, and attendance tracking.</p>
-                        <span class="ai-card-link">Explore Module <i class="bi bi-arrow-right ms-1"></i></span>
+                        <p class="text-secondary small mb-3 flex-grow-1">Employee lifecycle, biometric attendance, shift rosters, leave approvals, and statutory payroll (PF/ESIC/PT/TDS) automation.</p>
+                        <div class="d-flex flex-wrap gap-1 mb-3">
+                            <span class="ai-tech-pill">Attendance</span>
+                            <span class="ai-tech-pill">Payroll</span>
+                            <span class="ai-tech-pill">Leave Flow</span>
+                        </div>
+                        <span class="ai-card-link">Read Brief Note <i class="bi bi-arrow-right ms-1"></i></span>
                     </div>
                 </div>
             </div>
@@ -169,18 +211,24 @@
                 <div class="ai-project-card h-100" data-detail-trigger
                      data-detail-badge="Projects Module"
                      data-detail-title="Projects Module Setup"
-                     data-detail-desc="Structured project tracking with task hierarchies, timesheets, milestones, and profitability reporting."
-                     data-detail-features="Task &amp; milestone tracking|Timesheet &amp; billing linkage|Project costing &amp; margins|Client progress visibility"
+                     data-detail-desc="Structured ERPNext Projects setup built for service and implementation teams — combining project templates, task dependencies, Gantt timelines, billable timesheets, milestone invoicing, expense tagging, and real-time project profitability reporting."
+                     data-detail-features="Reusable Project &amp; Task templates with dependencies|Gantt &amp; Kanban task views with SLA/due-date tracking|Timesheet logging linked to Sales Invoices &amp; payroll|Purchase &amp; expense tagging for accurate project costing|Milestone completion updates &amp; automated client alerts|Real-time billed vs. budgeted cost &amp; margin profitability reports"
                      data-detail-tech="ERPNext, Frappe, Python, JavaScript"
-                     data-detail-link="{% url 'case_studies' %}">
+                     data-detail-link="{% url 'case_studies' %}"
+                     data-detail-link-label="See Related Case Studies">
                     <div class="cs-thumb-img">
                         <img src="{% static 'images/fcrm.jpg' %}" alt="Projects Module" loading="lazy">
                         <span class="ai-project-badge">Projects</span>
                     </div>
-                    <div class="p-4">
+                    <div class="p-4 d-flex flex-column">
                         <h5 class="fw-bold mb-2">Projects Module Setup</h5>
-                        <p class="text-secondary small mb-3">Task tracking, time logging, and milestone management.</p>
-                        <span class="ai-card-link">Explore Module <i class="bi bi-arrow-right ms-1"></i></span>
+                        <p class="text-secondary small mb-3 flex-grow-1">Task templates, Gantt/Kanban tracking, billable timesheets, milestone billing, and real-time margin profitability reports.</p>
+                        <div class="d-flex flex-wrap gap-1 mb-3">
+                            <span class="ai-tech-pill">Gantt / Kanban</span>
+                            <span class="ai-tech-pill">Timesheets</span>
+                            <span class="ai-tech-pill">Costing</span>
+                        </div>
+                        <span class="ai-card-link">Read Brief Note <i class="bi bi-arrow-right ms-1"></i></span>
                     </div>
                 </div>
             </div>
@@ -188,18 +236,24 @@
                 <div class="ai-project-card h-100" data-detail-trigger
                      data-detail-badge="GST Module"
                      data-detail-title="GST Integration"
-                     data-detail-desc="India GST compliance implementation covering tax automation, e-Invoicing, e-Way bills, and return reporting."
-                     data-detail-features="HSN/SAC &amp; tax automation|e-Invoice &amp; e-Way bill generation|GSTR-1 &amp; GSTR-3B reports|Compliance-ready print formats"
-                     data-detail-tech="ERPNext, India Compliance, Python, APIs"
-                     data-detail-link="{% url 'case_studies' %}">
+                     data-detail-desc="End-to-end India Compliance &amp; GST integration ensuring 100% statutory accuracy — automatic CGST/SGST/IGST resolution by Place of Supply, HSN/SAC validations, one-click e-Invoice (IRN/QR) &amp; e-Way Bill generation, RCM handling, and return reconciliation."
+                     data-detail-features="Auto CGST / SGST / IGST rules from Place of Supply &amp; GSTIN|HSN/SAC code validation, GSTIN lookup &amp; Reverse Charge (RCM)|One-click e-Invoice (IRN + signed QR code) via GSP API|Automated e-Way Bill generation, update &amp; cancellation|GSTR-1, GSTR-2A/2B reconciliation &amp; GSTR-3B summaries|Audit-compliant tax invoice print formats ready for filing"
+                     data-detail-tech="ERPNext, India Compliance, Python, GSP APIs"
+                     data-detail-link="{% url 'case_studies' %}"
+                     data-detail-link-label="See Related Case Studies">
                     <div class="cs-thumb-img">
                         <img src="{% static 'images/gst.jpg' %}" alt="GST Module" loading="lazy">
                         <span class="ai-project-badge">GST</span>
                     </div>
-                    <div class="p-4">
+                    <div class="p-4 d-flex flex-column">
                         <h5 class="fw-bold mb-2">GST Integration</h5>
-                        <p class="text-secondary small mb-3">Tax calculation, e-invoicing, and GST return filing integration.</p>
-                        <span class="ai-card-link">Explore Module <i class="bi bi-arrow-right ms-1"></i></span>
+                        <p class="text-secondary small mb-3 flex-grow-1">Automated CGST/SGST/IGST rules, HSN validation, one-click e-Invoice (IRN/QR), e-Way Bill APIs, and GSTR reconciliation.</p>
+                        <div class="d-flex flex-wrap gap-1 mb-3">
+                            <span class="ai-tech-pill">e-Invoice</span>
+                            <span class="ai-tech-pill">e-Way Bill</span>
+                            <span class="ai-tech-pill">GSTR-1/2B/3B</span>
+                        </div>
+                        <span class="ai-card-link">Read Brief Note <i class="bi bi-arrow-right ms-1"></i></span>
                     </div>
                 </div>
             </div>
